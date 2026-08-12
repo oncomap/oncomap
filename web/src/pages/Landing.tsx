@@ -76,7 +76,7 @@ export default function Landing() {
           </h1>
           <p className="hero-sub">
             Find what public spatial transcriptomics and proteomics data exists
-            for your cancer type, platform, and modality - and whether you can
+            for your cancer type, platform and modality, and whether you can
             actually reuse it.
           </p>
           <dl className="hero-stats">

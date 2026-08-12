@@ -1,0 +1,4 @@
+# OncoMap is a public catalogue - everything served here is meant to be
+# indexed, including /og-image.png, which link previewers fetch directly.
+User-agent: *
+Allow: /
