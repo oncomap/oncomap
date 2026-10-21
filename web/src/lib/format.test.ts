@@ -29,16 +29,28 @@ describe("accessionLink", () => {
     expect(accessionLink("10X:foo")).toBe(
       "https://www.10xgenomics.com/datasets/foo",
     );
+    expect(accessionLink("SYNAPSE:syn26341501")).toBe(
+      "https://www.synapse.org/Synapse:syn26341501",
+    );
+    expect(accessionLink("E-MTAB-13655")).toBe(
+      "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-13655",
+    );
+    expect(accessionLink("S-BIAD833")).toBe(
+      "https://www.ebi.ac.uk/biostudies/bioimages/studies/S-BIAD833",
+    );
     expect(accessionLink("https://example.org/x")).toBe(
       "https://example.org/x",
     );
   });
 
   it("returns null for unrecognized / unsafe input (no javascript: or bare text)", () => {
-    expect(accessionLink("S-BIAD123")).toBeNull();
+    expect(accessionLink("PXD012345")).toBeNull(); // PRIDE: not linked yet
     expect(accessionLink("just text")).toBeNull();
     expect(accessionLink("javascript:alert(1)")).toBeNull();
-    expect(accessionLink("SYNAPSE:syn1")).toBeNull();
+    // repository patterns are anchored, so a trailing payload never links
+    expect(accessionLink("SYNAPSE:syn1/../x")).toBeNull();
+    expect(accessionLink("S-BIAD1?x=<script>")).toBeNull();
+    expect(accessionLink("E-MTAB-1 extra")).toBeNull();
   });
 });
 
@@ -85,6 +97,8 @@ function ds(over: Partial<Dataset> = {}): Dataset {
     source_paper: "",
     paper_doi: "",
     paper_year: "",
+    paper_title: "",
+    paper_venue: "",
     lab: "",
     lab_name: "",
     pipeline_ref: "",

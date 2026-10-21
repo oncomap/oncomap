@@ -35,6 +35,8 @@ export interface Dataset {
   source_paper: string;
   paper_doi: string;
   paper_year: number | string;
+  paper_title: string;
+  paper_venue: string;
   lab: string;
   lab_name: string;
   pipeline_ref: string;
@@ -43,9 +45,21 @@ export interface Dataset {
   reusability?: Reusability;
 }
 
+// How to cite the catalog itself (CITATION.cff's preferred-citation).
+export interface Citation {
+  title: string;
+  authors: string[];
+  year: number | string;
+  publisher: string;
+  doi: string;
+  url: string;
+  note: string;
+}
+
 export interface SiteData {
   generated_at?: string;
   version?: string;
+  citation?: Citation | null;
   counts: { datasets: number; cancer_types: number };
   facets: {
     modality: string[];

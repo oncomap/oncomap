@@ -28,6 +28,8 @@ function dsLite(cancer_type: string, cancer_type_name: string): Dataset {
     source_paper: "",
     paper_doi: "",
     paper_year: "",
+    paper_title: "",
+    paper_venue: "",
     lab: "",
     lab_name: "",
     pipeline_ref: "",

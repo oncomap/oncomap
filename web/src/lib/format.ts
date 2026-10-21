@@ -14,6 +14,13 @@ export function accessionLink(acc: string): string | null {
     return `https://cellxgene.cziscience.com/collections/${id.slice(id.indexOf(":") + 1)}`;
   if (/^10X:/i.test(id))
     return `https://www.10xgenomics.com/datasets/${id.slice(id.indexOf(":") + 1)}`;
+  // Same repositories build/check_accessions.py resolves for liveness.
+  if (/^SYNAPSE:syn\d+$/i.test(id))
+    return `https://www.synapse.org/Synapse:${id.slice(id.indexOf(":") + 1)}`;
+  if (/^E-(MTAB|GEOD|PROT)-\d+$/i.test(id))
+    return `https://www.ebi.ac.uk/biostudies/arrayexpress/studies/${id}`;
+  if (/^S-BIAD\d+$/i.test(id))
+    return `https://www.ebi.ac.uk/biostudies/bioimages/studies/${id}`;
   if (/^https?:\/\//.test(id)) return id;
   return null;
 }

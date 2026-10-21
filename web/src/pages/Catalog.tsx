@@ -2,6 +2,13 @@ import { useSearchParams } from "react-router-dom";
 import { useSite } from "../data";
 import { matches, sortRows, pageWindow, type Filters } from "../lib/format";
 import DatasetCard from "../components/DatasetCard";
+import {
+  downloadText,
+  exportFilename,
+  toCsv,
+  toExportRow,
+  toJsonExport,
+} from "../lib/export";
 
 const MODALITY_TABS: [string, string][] = [
   ["", "All"],
@@ -27,7 +34,7 @@ const FILTER_SELECTS: { param: keyof Filters; label: string; facet: string }[] =
   ];
 
 export default function Catalog() {
-  const { datasets, facets } = useSite();
+  const { datasets, facets, version, generated_at } = useSite();
   const [params, setParams] = useSearchParams();
   const get = (k: string, def = "") => params.get(k) ?? def;
 
@@ -139,12 +146,60 @@ export default function Catalog() {
         </button>
       </form>
 
-      <p className="resultline">
-        {rows.length
-          ? `Showing ${start + 1}–${start + pageRows.length} of ${rows.length}` +
-            (rows.length !== total ? ` (filtered from ${total})` : "")
-          : `0 of ${total} datasets`}
-      </p>
+      <div className="resultbar">
+        <p className="resultline">
+          {rows.length
+            ? `Showing ${start + 1}–${start + pageRows.length} of ${rows.length}` +
+              (rows.length !== total ? ` (filtered from ${total})` : "")
+            : `0 of ${total} datasets`}
+        </p>
+        {rows.length > 0 && (
+          <div className="export" role="group" aria-label="Export results">
+            <span>
+              Export {rows.length === total ? "all" : "these"} {rows.length}
+            </span>
+            <button
+              type="button"
+              className="cite-btn"
+              aria-label={`Download ${rows.length} datasets as CSV`}
+              onClick={() =>
+                downloadText(
+                  exportFilename(version, rows.length, "csv"),
+                  "text/csv;charset=utf-8",
+                  // BOM so Excel reads the UTF-8 (en dashes, accents) correctly
+                  "\uFEFF" + toCsv(rows.map(toExportRow)),
+                )
+              }
+            >
+              CSV
+            </button>
+            <button
+              type="button"
+              className="cite-btn"
+              aria-label={`Download ${rows.length} datasets as JSON`}
+              onClick={() =>
+                downloadText(
+                  exportFilename(version, rows.length, "json"),
+                  "application/json",
+                  toJsonExport(rows.map(toExportRow), {
+                    version,
+                    generated_at,
+                    // the export spans every page, so record the filters only
+                    query: (() => {
+                      const q = new URLSearchParams(params);
+                      q.delete("page");
+                      q.delete("perPage");
+                      return q.toString();
+                    })(),
+                  }),
+                )
+              }
+            >
+              JSON
+            </button>
+          </div>
+        )}
+      </div>
 
       {rows.length === 0 ? (
         <p className="empty">No datasets match these filters.</p>

@@ -50,6 +50,8 @@ DATASET_COLUMNS = [
     "source_paper",
     "paper_doi",
     "paper_year",
+    "paper_title",
+    "paper_venue",
     "lab",
     "lab_name",
     "pipeline_ref",
@@ -106,6 +108,8 @@ def build_rows(records, oncotree, uberon):
                 "source_paper": d.get("source_paper", ""),
                 "paper_doi": paper.get("doi", ""),
                 "paper_year": paper.get("year", ""),
+                "paper_title": " ".join((paper.get("title") or "").split()),
+                "paper_venue": paper.get("venue", ""),
                 "lab": d.get("lab", ""),
                 "lab_name": group.get("name", ""),
                 "pipeline_ref": d.get("pipeline_ref", ""),
@@ -284,6 +288,36 @@ def _citation_meta() -> tuple[str, str]:
         return "unknown", "unknown"
 
 
+def _preferred_citation() -> dict | None:
+    """How to cite the catalog itself: CITATION.cff's preferred-citation.
+
+    Shipped in site.json so the web app's per-record citations name the same
+    reference as the repository, without the UI hard-coding a DOI.
+    """
+    try:
+        import yaml
+
+        meta = yaml.safe_load((validate.ROOT / "CITATION.cff").read_text()) or {}
+    except Exception:
+        return None
+    pc = meta.get("preferred-citation") or {}
+    if not pc.get("title"):
+        return None
+    authors = [
+        ", ".join(p for p in (a.get("family-names"), a.get("given-names")) if p)
+        for a in pc.get("authors") or []
+    ]
+    return {
+        "title": pc.get("title", ""),
+        "authors": [a for a in authors if a],
+        "year": pc.get("year", ""),
+        "publisher": (pc.get("publisher") or {}).get("name", ""),
+        "doi": pc.get("doi", ""),
+        "url": pc.get("url", ""),
+        "note": pc.get("notes", ""),
+    }
+
+
 def build_site(rows, summary):
     """Denormalized payload for the static view: facets + full dataset list."""
     version, generated_at = _citation_meta()
@@ -291,6 +325,7 @@ def build_site(rows, summary):
     return {
         "generated_at": generated_at,
         "version": version,
+        "citation": _preferred_citation(),
         "counts": {
             "datasets": summary["dataset_count"],
             "cancer_types": summary["distinct_cancer_types"],

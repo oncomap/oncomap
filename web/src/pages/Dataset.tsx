@@ -1,5 +1,6 @@
 import { useParams, Link } from "react-router-dom";
 import { useSite } from "../data";
+import CiteBlock from "../components/CiteBlock";
 import type { Dataset as DatasetT } from "../types";
 import {
   MODALITY_LABEL,
@@ -188,6 +189,8 @@ export default function Dataset({ inModal = false }: { inModal?: boolean }) {
           <p>{d.reuse_notes}</p>
         </div>
       )}
+
+      <CiteBlock d={d} />
     </>
   );
 

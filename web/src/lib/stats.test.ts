@@ -30,6 +30,8 @@ function ds(over: Partial<Dataset> = {}): Dataset {
     source_paper: "",
     paper_doi: "",
     paper_year: "",
+    paper_title: "",
+    paper_venue: "",
     lab: "",
     lab_name: "",
     pipeline_ref: "",

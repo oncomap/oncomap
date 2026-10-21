@@ -379,6 +379,47 @@ body {
   margin: 6px 2px 16px;
 }
 
+/* Result count + export of the filtered set */
+.resultbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin: 6px 2px 16px;
+}
+.resultbar .resultline {
+  margin: 0;
+}
+.export {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Small secondary buttons: export + citation actions */
+.cite-btn {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--primary-ink);
+  cursor: pointer;
+}
+.cite-btn:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+.cite-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
 /* Modality toggle --------------------------------------------------------- */
 .modality-toggle {
   display: inline-flex;
@@ -1206,4 +1247,81 @@ a.acc:hover {
   .form-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Cite this dataset ------------------------------------------------------- */
+.cite {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.cite-title {
+  margin: 0 0 4px;
+  font-size: 17px;
+  color: var(--primary-ink);
+}
+.cite-lede {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.cite-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.cite-actions {
+  display: flex;
+  gap: 6px;
+}
+.cite-statement {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--primary-soft);
+}
+.cite-statement h3 {
+  margin: 0;
+  font-size: 13px;
+  color: var(--primary-ink);
+}
+.cite-statement p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.cite-formats {
+  margin: 0;
+}
+.cite-pre {
+  margin: 0;
+  padding: 12px 14px;
+  max-height: 280px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.cite-pre:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+.cite-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.cite-status {
+  min-height: 1.2em;
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--verified);
 }
