@@ -64,9 +64,12 @@ export default function Landing() {
     ["Platforms", facets.platform.length],
     ["Modalities", facets.modality.length],
   ];
-  const verifiedCount = datasets.filter(
-    (d) => d.curation_status === "verified",
-  ).length;
+  const verified = datasets.filter((d) => d.curation_status === "verified");
+  // Verification dates are ISO dates. The release date belongs to the citation.
+  const latestVerification = verified.reduce(
+    (latest, d) => (d.last_verified > latest ? d.last_verified : latest),
+    "",
+  );
   const cancers = topCancerTypes(datasets, 8);
   const platforms = KEY_PLATFORMS.filter((p) => facets.platform.includes(p));
 
@@ -90,9 +93,11 @@ export default function Landing() {
               </div>
             ))}
           </dl>
-          {generated_at && (
+          {(latestVerification || generated_at) && (
             <p className="hero-meta">
-              Updated {generated_at}
+              {latestVerification && `Latest verification ${latestVerification}`}
+              {latestVerification && generated_at && " · "}
+              {generated_at && `Released ${generated_at}`}
               {version && ` · version ${version}`}
             </p>
           )}
@@ -206,7 +211,7 @@ export default function Landing() {
           </ul>
           <p className="prose" style={{ marginTop: "10px" }}>
             <Link to="/catalog?status=verified" className="acc">
-              Jump to verified datasets ({verifiedCount.toLocaleString()}) &rarr;
+              Jump to verified datasets ({verified.length.toLocaleString()}) &rarr;
             </Link>
           </p>
         </section>
