@@ -158,6 +158,26 @@ upgrade, deferred until a non-breaking path exists.
 Library suite (`web/src/**/*.test.ts(x)`), run in CI (the `web-tests` job in
 `.github/workflows/validate.yml`).
 
+## Reviewing CI actions
+
+Both [validation](../.github/workflows/validate.yml) and [freshness](../.github/workflows/freshness.yml)
+use full commit hashes. The adjacent version comments identify the upstream releases.
+Each action declares `node24`. The web tests also install Node.js 24 for npm and Vitest.
+
+| Action | Release | Reviewed commit |
+| --- | --- | --- |
+| actions/checkout | [v7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1) | [`3d3c42e5aac5ba805825da76410c181273ba90b1`](https://github.com/actions/checkout/commit/3d3c42e5aac5ba805825da76410c181273ba90b1) |
+| actions/setup-node | [v7.2.0](https://github.com/actions/setup-node/releases/tag/v7.2.0) | [`8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce`](https://github.com/actions/setup-node/commit/8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce) |
+| actions/upload-artifact | [v7.0.2](https://github.com/actions/upload-artifact/releases/tag/v7.0.2) | [`cf430e030ddbb5b0abf93d22962f4752f3646cd9`](https://github.com/actions/upload-artifact/commit/cf430e030ddbb5b0abf93d22962f4752f3646cd9) |
+| astral-sh/setup-uv | [v10.4.2](https://github.com/astral-sh/setup-uv/releases/tag/v10.4.2) | [`36300bab3f61b84e19f32b6bd26b7897f3c7e951`](https://github.com/astral-sh/setup-uv/commit/36300bab3f61b84e19f32b6bd26b7897f3c7e951) |
+
+For each update, resolve the upstream release tag, verify the signed commit
+and check the runtime, inputs and entry points in the pinned action manifest.
+Review changes to credential handling, tool downloads, caches and artifact
+paths. Keep token permissions at `contents: read` and disable checkout credential
+persistence. Run the PR checks and inspect the logs for runtime warnings.
+The weekly sweep uses the same three actions as the validation job.
+
 ## Reporting a vulnerability
 
 Report suspected security issues privately by email to <security@oncomap.org>,
