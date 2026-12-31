@@ -1,0 +1,8 @@
+id: zhang-2026-coadread
+doi: 10.1158/0008-5472.can-25-5619
+pmid: "42765953"
+title: "Mesenchymal Tumors Feature a Spatially Defined Glial-Tip Cell Niche around the Tumor Boundary in Microsatellite-Stable Colorectal Cancer"
+year: 2026
+venue: "Cancer research"
+datasets:
+  - xenium-coadread-zenodo-zenodo-21061928

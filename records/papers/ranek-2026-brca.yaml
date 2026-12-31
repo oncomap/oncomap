@@ -1,0 +1,8 @@
+id: ranek-2026-brca
+doi: 10.1038/s43018-026-01122-5
+pmid: "41708893"
+title: "The automated computational workflow QUICHE reveals structural definitions of antitumor responses in triple-negative breast cancer"
+year: 2026
+venue: "Nature cancer"
+datasets:
+  - mibi-brca-zenodo-zenodo-14290163

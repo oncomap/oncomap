@@ -1,0 +1,8 @@
+id: lin-2023-orion-coadread
+doi: 10.1038/s43018-023-00576-1
+pmid: "37349501"
+title: "High-plex immunofluorescence imaging and traditional histology of the same tissue section for discovering image-based biomarkers"
+year: 2023
+venue: "Nature cancer"
+datasets:
+  - orion-coadread-htan-hms

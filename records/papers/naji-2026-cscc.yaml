@@ -1,0 +1,7 @@
+id: naji-2026-cscc
+doi: 10.64898/2026.04.30.721943
+title: "Spatial and Bulk Transcriptomic Profiling Defines the Molecular Evolution of Cutaneous Squamous Cell Carcinoma and Reveals Stage-Specific Biomarkers of Clinical Relevance"
+year: 2026
+venue: "bioRxiv (preprint)"
+datasets:
+  - visium-hd-cscc-geo-gse319968

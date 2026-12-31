@@ -1,5 +1,5 @@
 id: mibi-brca-zenodo-zenodo-14290163
-title: "QUICHE reveals structural definitions of anti-tumor responses in triple negative breast cancer"
+title: "Processed MIBI-TOF profiles of triple-negative breast tumors in the QUICHE study"
 cancer_type: BRCA
 tissue: "UBERON:0000310"
 modality: spatial_proteomics
@@ -8,6 +8,10 @@ accession:
   - 10.5281/zenodo.14290163
 access: open
 reuse_notes: >-
-  Machine-drafted by the Zenodo harvester. Citable DOI (resolvable via doi.org). Zenodo carries no organism/assay fields, so platform was detected as mibi and cancer_type classified as BRCA from the record title/description, non-human organism markers were screened out, and the type term is required in the title. Confirm the sample count, tissue detail, histology and human provenance, and link the source paper before promoting past machine_draft.
+  Ranek et al. cite this processed QUICHE deposit. Restrict MIBI-TOF to
+  spain_preprocessed.h5ad (314 primary TNBC tumors) and stanford_preprocessed.h5ad (142).
+  Exclude the NeoTRIP IMC file. These are reused data, not new recruits.
 deposition_year: 2024
-curation_status: machine_draft
+source_paper: ranek-2026-brca
+last_verified: "2026-12-28"
+curation_status: verified

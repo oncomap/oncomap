@@ -8,6 +8,10 @@ accession:
   - 10.5281/zenodo.3743253
 access: on_request
 reuse_notes: >-
-  Machine-drafted by the Zenodo harvester. Citable DOI (resolvable via doi.org). Zenodo carries no organism/assay fields, so platform was detected as imc and cancer_type classified as COADREAD from the record title/description, non-human organism markers were screened out, and the type term is required in the title. Confirm the sample count, tissue detail, histology and human provenance, and link the source paper before promoting past machine_draft. NOTE: the Zenodo files are restricted (record metadata is public but the data itself is gated at source); cataloged as a pointer, access on_request.
+  Bortolomeazzi et al. cite this restricted archive of colorectal cancer IMC acquisitions
+  and metadata for the checkpoint blockade study. Multiple regions were collected per
+  tumour. The publication-wide region count is not a patient count.
 deposition_year: 2020
-curation_status: machine_draft
+source_paper: bortolomeazzi-2021-coadread
+last_verified: "2026-12-27"
+curation_status: verified

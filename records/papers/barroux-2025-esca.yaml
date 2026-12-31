@@ -1,0 +1,8 @@
+id: barroux-2025-esca
+doi: 10.1038/s43018-025-00955-w
+pmid: "40369175"
+title: "Evolutionary and immune microenvironment dynamics during neoadjuvant treatment of esophageal adenocarcinoma"
+year: 2025
+venue: "Nature cancer"
+datasets:
+  - imc-esca-zenodo-zenodo-12800339

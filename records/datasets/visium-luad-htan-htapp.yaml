@@ -1,5 +1,5 @@
 id: visium-luad-htan-htapp
-title: "HTAN HTAPP visium spatial transcriptomics of LUAD"
+title: "HTAN HTAPP 10X Visium spatial transcriptomics of LUAD (Zhao et al., 2025)"
 cancer_type: LUAD
 tissue: "UBERON:0002048"
 modality: spatial_transcriptomics
@@ -9,5 +9,11 @@ accession:
   - SYNAPSE:syn26017060
 access: controlled
 reuse_notes: >-
-  Machine-drafted from the public HTAN Data Portal metadata (data.humantumoratlas.org). HTAN HTAPP visium spatial transcriptomics; cancer_type LUAD derived from the ICD-O organ + morphology of 8 participant(s) / 27 biospecimen(s). The HTAN data files are largely access-controlled (dbGaP), so this is a pointer: the accession is a resolvable Synapse entity, obtain data via HTAN. Confirm the spatial-only sample count and any subtype before promoting.
-curation_status: machine_draft
+  Human lung adenocarcinoma Visium files linked to Zhao et al. Exclude unlinked files and
+  the experimental model arms. The paper covers a broader set of human tumors. The
+  accession represents HTAN file HTA1_336_522130401. The publication manifest links 400 of
+  427 files in this atlas group to 20 biospecimen IDs from 8 of 8 registered participants.
+  Counts cover only the linked subset. Check file-level access with HTAN.
+source_paper: zhao-2025-luad
+last_verified: "2026-12-28"
+curation_status: verified

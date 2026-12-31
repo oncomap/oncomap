@@ -1,0 +1,8 @@
+id: bortolomeazzi-2021-coadread
+doi: 10.1053/j.gastro.2021.06.064
+pmid: "34197832"
+title: "Immunogenomics of Colorectal Cancer Response to Checkpoint Blockade: Analysis of the KEYNOTE 177 Trial and Validation Cohorts"
+year: 2021
+venue: "Gastroenterology"
+datasets:
+  - imc-coadread-zenodo-zenodo-3743253

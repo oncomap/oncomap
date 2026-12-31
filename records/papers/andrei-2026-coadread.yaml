@@ -1,0 +1,8 @@
+id: andrei-2026-coadread
+doi: 10.70401/exo.2025.0017
+pmid: "42924602"
+title: "Kandinsky: Enabling neighbourhood analysis of spatial omics data for functional insights on cell ecosystems"
+year: 2026
+venue: "EXO : beyond the cell"
+datasets:
+  - visium-coadread-zenodo-zenodo-15209564

@@ -1,0 +1,8 @@
+id: foroughi-pour-2026-brca
+doi: 10.1038/s43856-026-01400-4
+pmid: "41611876"
+title: "Prediction of outcome from spatial Protein profiling of triple-negative breast cancers"
+year: 2026
+venue: "Communications medicine"
+datasets:
+  - imc-brca-zenodo-zenodo-13271783

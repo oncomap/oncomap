@@ -1,0 +1,8 @@
+id: nakamura-2026-hcc
+doi: 10.1097/hc9.0000000000000930
+pmid: "41921137"
+title: "Spatial and functional polarization of cancer-associated fibroblasts with CXCR4-mediated immune modulation in hepatocellular carcinoma"
+year: 2026
+venue: "Hepatology communications"
+datasets:
+  - visium-hcc-ae-e-mtab-15226

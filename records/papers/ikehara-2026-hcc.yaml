@@ -1,0 +1,8 @@
+id: ikehara-2026-hcc
+doi: 10.1007/s00535-026-02541-y
+pmid: "43049905"
+title: "CXCL12+ LSEC-CXCR4+ CAF axis drives post-transplant hepatocellular carcinoma recurrence under tacrolimus immunosuppression"
+year: 2026
+venue: "Journal of gastroenterology"
+datasets:
+  - visium-hcc-ae-e-mtab-15756

@@ -1,0 +1,8 @@
+id: hoch-2022-skcm
+doi: 10.1126/sciimmunol.abk1692
+pmid: "35363540"
+title: "Multiplexed imaging mass cytometry of the chemokine milieus in melanoma characterizes features of the response to immunotherapy"
+year: 2022
+venue: "Science immunology"
+datasets:
+  - imc-skcm-zenodo-zenodo-20623014

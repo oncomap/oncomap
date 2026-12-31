@@ -1,0 +1,7 @@
+id: williams-2026-brca
+doi: 10.1038/s41598-026-69141-x
+title: "Breast cancer through the lens of whole transcriptome spatial imaging"
+year: 2026
+venue: "Scientific Reports"
+datasets:
+  - cosmx-brca-zenodo-zenodo-18943070

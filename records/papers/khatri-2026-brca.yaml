@@ -1,0 +1,9 @@
+id: khatri-2026-brca
+doi: 10.1016/j.isci.2026.116517
+pmid: "42666958"
+title: "Spatially resolved transcriptomics in human brain metastases identifies macrophage-tumor interactions associated with survival"
+year: 2026
+venue: "iScience"
+datasets:
+  - xenium-brca-geo-gse325935
+  - xenium-brca-geo-gse325196

@@ -5,10 +5,16 @@ cancer_type_ncit: C3512
 tissue: "UBERON:0002048"
 modality: spatial_transcriptomics
 platform: visium
+n_samples: 22
 accession:
   - 10.5281/zenodo.6860210
 access: on_request
 reuse_notes: >-
-  Machine-drafted by the Zenodo harvester. Citable DOI (resolvable via doi.org). Zenodo carries no organism/assay fields, so platform was detected as visium and cancer_type classified as LUAD from the record title/description, non-human organism markers were screened out, and the type term is required in the title. Confirm the sample count, tissue detail, histology and human provenance, and link the source paper before promoting past machine_draft.
+  The deposited study and preprint agree on the distinctive image-to-cell mapping title,
+  Na, Koh and Choi, and 22 lung adenocarcinoma samples. The methods confirm 10x Visium.
+  The deposit covers expression and registered histology. The 22 samples are not
+  necessarily 22 patients. Public metadata only.
 deposition_year: 2022
-curation_status: machine_draft
+source_paper: na-2023-luad
+last_verified: "2026-12-31"
+curation_status: verified

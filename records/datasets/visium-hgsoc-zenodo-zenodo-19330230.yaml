@@ -1,6 +1,6 @@
 id: visium-hgsoc-zenodo-zenodo-19330230
-title: "Initial Submission: Multimodal spatial analysis of ovarian cancer reveals targetable multi-drug-resistant cells associated with recurrence"
-cancer_type: HGSOC
+title: "Visium arm of the epithelial ovarian cancer recurrence study"
+cancer_type: OVT
 tissue: "UBERON:0000992"
 modality: spatial_transcriptomics
 platform: visium
@@ -8,6 +8,12 @@ accession:
   - 10.5281/zenodo.19330230
 access: on_request
 reuse_notes: >-
-  Machine-drafted by the Zenodo harvester. Citable DOI (resolvable via doi.org). Zenodo carries no organism/assay fields, so platform was detected as visium and cancer_type classified as HGSOC from the record title/description, non-human organism markers were screened out, and the type term is required in the title. Confirm the sample count, tissue detail, histology and human provenance, and link the source paper before promoting past machine_draft.
+  Whipman and Bodenmiller describe matched primary and recurrent epithelial ovarian
+  cancer, spatial transcriptomics, IMC and ex vivo drug screening. Their provisional
+  release names raw_combined_visium_sce_final.RDS for the spatial RNA arm. Restrict to
+  this object. The abstract reports the larger study, not Visium enrollment or HGSOC-only
+  histology. Restricted, pending final release.
 deposition_year: 2026
-curation_status: machine_draft
+source_paper: whipman-2025-ovt
+last_verified: "2026-12-31"
+curation_status: verified

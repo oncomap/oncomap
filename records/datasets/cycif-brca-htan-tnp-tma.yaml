@@ -1,13 +1,20 @@
 id: cycif-brca-htan-tnp-tma
-title: "HTAN TNP - TMA cycif spatial proteomics of BRCA"
+title: "CyCIF of triple-negative breast cancer core E6 in the HTAN tissue microarray"
 cancer_type: BRCA
 tissue: "UBERON:0000310"
 modality: spatial_proteomics
 platform: cycif
-n_patients: 42
+n_patients: 1
+n_samples: 1
 accession:
-  - SYNAPSE:syn26341501
+  - SYNAPSE:syn26341611
 access: controlled
 reuse_notes: >-
-  Machine-drafted from the public HTAN Data Portal metadata (data.humantumoratlas.org). HTAN TNP - TMA cycif spatial proteomics; cancer_type BRCA derived from the ICD-O organ + morphology of 42 participant(s) / 847 biospecimen(s). The HTAN data files are largely access-controlled (dbGaP), so this is a pointer: the accession is a resolvable Synapse entity, obtain data via HTAN. Confirm the spatial-only sample count and any subtype before promoting.
-curation_status: machine_draft
+  The COEXIST data statement specifies OHSU_TMA1_004-XX and the article analyzes
+  triple-negative breast core E6. Scope is OHSU_TMA1_004-E6.ome.tif (HTA14_3_12),
+  replacing the generic A1 index syn26341501. The article provides the file family and
+  core link directly. HTAN has no publication tag and flags this image as No - Channels
+  QC. Verify channel quality before reuse. Do not extend this link to the whole array.
+source_paper: heussner-2025-brca
+last_verified: "2026-12-31"
+curation_status: verified

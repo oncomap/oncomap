@@ -6,10 +6,16 @@ tissue: "UBERON:0001155"
 modality: spatial_transcriptomics
 platform: visium
 n_samples: 6
+n_patients: 4
 accession:
   - GSE334323
 access: open
 reuse_notes: >-
-  Machine-drafted by the GEO spatial harvester. Accession returned live by NCBI E-utilities (organism Homo sapiens). Platform detected as visium from the GEO series title/summary ("colorectal cancer" query). n_samples is the GEO series total and may include non-spatial assays; confirm the spatial-only count, tissue detail and histology, and link the source paper before promoting past machine_draft.
+  The preprint and GEO series agree on all four authors, the title, the custom bacterial
+  16S probe design and the Visium CytAssist pilot. GSM9785428 through GSM9785433 comprise
+  three colorectal tumors and three adjacent controls from four patients. Only CRC_03 and
+  CRC_08 have both tissues.
 deposition_year: 2026
-curation_status: machine_draft
+source_paper: aburajab-2026-coadread
+last_verified: "2026-12-31"
+curation_status: verified

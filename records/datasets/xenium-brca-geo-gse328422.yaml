@@ -10,6 +10,12 @@ accession:
   - GSE328422
 access: open
 reuse_notes: >-
-  Machine-drafted by the GEO spatial harvester. Accession returned live by NCBI E-utilities (organism Homo sapiens). Platform detected as xenium from the GEO series title/summary ("breast cancer" query). n_samples is the GEO series total and may include non-spatial assays; confirm the spatial-only count, tissue detail and histology, and link the source paper before promoting past machine_draft.
+  The preprint and GEO series match on title, investigators, disease, assay and lymph node
+  design. GSM9682589 through GSM9682594 describe six Xenium Prime 5K entries from sentinel
+  or axillary lymph nodes in treatment-naive triple-negative breast cancer. Some entries
+  combine nodes. Do not assign the full 50-patient study to this assay. GSE328275 covers
+  dissociated CD45+ cells. BRCA denotes the primary site.
 deposition_year: 2026
-curation_status: machine_draft
+source_paper: zhao-2026-brca
+last_verified: "2026-12-31"
+curation_status: verified

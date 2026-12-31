@@ -1,0 +1,8 @@
+id: marsh-wakefield-2024-hcc
+doi: 10.1097/hc9.0000000000000540
+pmid: "39761010"
+title: "Spatial mapping of the HCC landscape identifies unique intratumoral perivascular-immune neighborhoods"
+year: 2024
+venue: "Hepatology communications"
+datasets:
+  - imc-hcc-zenodo-zenodo-10622397

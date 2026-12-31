@@ -1,0 +1,8 @@
+id: heussner-2025-brca
+doi: 10.1371/journal.pcbi.1013325
+pmid: "40763304"
+title: "COEXIST: Coordinated single-cell integration of serial multiplexed tissue images"
+year: 2025
+venue: "PLoS computational biology"
+datasets:
+  - cycif-brca-htan-tnp-tma

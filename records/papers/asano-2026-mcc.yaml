@@ -1,0 +1,8 @@
+id: asano-2026-mcc
+doi: 10.1126/scitranslmed.aea8773
+pmid: "42715345"
+title: "Reprogramming engineered autologous T cells to overcome resistance in patients with Merkel cell carcinoma"
+year: 2026
+venue: "Science translational medicine"
+datasets:
+  - xenium-mcc-geo-gse326660

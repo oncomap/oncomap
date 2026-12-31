@@ -1,0 +1,8 @@
+id: apostolov-2026-prad
+doi: 10.1158/0008-5472.can-25-1202
+pmid: "41879555"
+title: "Single-Cell and Spatial Transcriptomic Profiling Reveals Epithelial Functional States and Fibroblast Phenotypes in Hormone Therapy-Naïve Localized Prostate Cancer"
+year: 2026
+venue: "Cancer research"
+datasets:
+  - visium-prad-zenodo-zenodo-17411292

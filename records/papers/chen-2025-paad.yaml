@@ -1,0 +1,8 @@
+id: chen-2025-paad
+doi: 10.1016/j.ccell.2025.09.001
+pmid: "41005303"
+title: "Single-cell resolution spatial analysis of antigen-presenting cancer-associated fibroblast niches"
+year: 2025
+venue: "Cancer cell"
+datasets:
+  - xenium-paad-geo-gse274673

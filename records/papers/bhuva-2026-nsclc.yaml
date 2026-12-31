@@ -1,0 +1,7 @@
+id: bhuva-2026-nsclc
+doi: 10.2139/ssrn.6506750
+title: "A Single-Cell Spatially-Resolved Human Whole Transcriptome Atlas of Non-Small Cell Lung Cancer Associates Spatial Features with Clinical Response"
+year: 2026
+venue: "SSRN (preprint)"
+datasets:
+  - cosmx-sclc-zenodo-zenodo-18870185

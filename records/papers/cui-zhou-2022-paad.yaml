@@ -1,0 +1,8 @@
+id: cui-zhou-2022-paad
+doi: 10.1038/s41588-022-01157-1
+pmid: "35995947"
+title: "Spatially restricted drivers and transitional cell populations cooperate with the microenvironment in untreated and chemo-resistant pancreatic cancer"
+year: 2022
+venue: "Nature genetics"
+datasets:
+  - imc-paad-htan-wustl

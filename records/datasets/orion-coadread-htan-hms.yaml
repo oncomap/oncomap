@@ -1,13 +1,20 @@
 id: orion-coadread-htan-hms
-title: "HTAN HMS orion spatial proteomics of COADREAD"
+title: "Orion multiplex imaging of 39 colorectal cancer resections in the HTAN archive"
 cancer_type: COADREAD
 tissue: "UBERON:0001155"
 modality: spatial_proteomics
 platform: orion
-n_patients: 73
+n_patients: 39
+n_samples: 39
 accession:
-  - SYNAPSE:syn51671205
+  - SYNAPSE:syn51616898
 access: controlled
 reuse_notes: >-
-  Machine-drafted from the public HTAN Data Portal metadata (data.humantumoratlas.org). HTAN HMS orion spatial proteomics; cancer_type COADREAD derived from the ICD-O organ + morphology of 73 participant(s) / 73 biospecimen(s). The HTAN data files are largely access-controlled (dbGaP), so this is a pointer: the accession is a resolvable Synapse entity, obtain data via HTAN. Confirm the spatial-only sample count and any subtype before promoting.
-curation_status: machine_draft
+  The public Orion release matches 40 image and mask pairs by full filename from 39 HTAN
+  participants. CRC11 is absent from the matched subset. CRC33_01 and CRC33_02 share
+  HTA7_919_6, so both count as one specimen. Use CRC01 (syn51616898) as the index. Former
+  index syn51671205 is CRC41 and outside the match. The Orion release identifies this
+  assay separately from earlier work on shared tissue.
+source_paper: lin-2023-orion-coadread
+last_verified: "2026-12-31"
+curation_status: verified

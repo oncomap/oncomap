@@ -1,13 +1,19 @@
 id: mihc-brca-htan-ohsu
-title: "HTAN OHSU mihc spatial proteomics of BRCA"
+title: "HTAN OHSU mIHC spatial proteomics of BRCA (Johnson et al., 2022)"
 cancer_type: BRCA
 tissue: "UBERON:0000310"
 modality: spatial_proteomics
 platform: mihc
-n_patients: 26
+n_patients: 1
 accession:
   - SYNAPSE:syn24829446
 access: controlled
 reuse_notes: >-
-  Machine-drafted from the public HTAN Data Portal metadata (data.humantumoratlas.org). HTAN OHSU mihc spatial proteomics; cancer_type BRCA derived from the ICD-O organ + morphology of 26 participant(s) / 71 biospecimen(s). The HTAN data files are largely access-controlled (dbGaP), so this is a pointer: the accession is a resolvable Synapse entity, obtain data via HTAN. Confirm the spatial-only sample count and any subtype before promoting.
-curation_status: machine_draft
+  Multiplex immunohistochemistry from the same metastatic breast cancer case as OHSU
+  CyCIF. Four serial biopsies contributed repeated material. The accession represents HTAN
+  file HTA9_1_19377. The publication manifest links 109 of 419 files in this atlas group
+  to 15 biospecimen IDs from 1 of 26 registered participants. Counts cover only the linked
+  subset. Check file-level access with HTAN.
+source_paper: johnson-2022-brca
+last_verified: "2026-12-28"
+curation_status: verified

@@ -1,0 +1,8 @@
+id: yu-2026-blca
+doi: 10.1158/2159-8290.cd-26-0099
+pmid: "42126225"
+title: "A Spatial Atlas of Muscle-Invasive Bladder Cancer Reveals Lineage-Specific Vulnerabilities and Immune Architecture"
+year: 2026
+venue: "Cancer discovery"
+datasets:
+  - xenium-blca-geo-gse326226

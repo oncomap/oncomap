@@ -126,10 +126,18 @@ human_reviewed -> verified` promoter with an offline test suite, structured run
 logging, an SLO-gated coverage/freshness monitor with a link-rot alert, a
 data-incident runbook, and the contribution model (issue form +
 `CONTRIBUTING.md`). A [resource-paper draft](paper/oncomap-resource-paper.md) is
-in `paper/`. Coverage is **247 spatial-TME datasets across 42 cancer types and
-16 platforms** - 175 spatial transcriptomics + 72 spatial proteomics (CODEX,
-CyCIF, MIBI, IMC, MxIF, mIHC, Orion, GeoMx), from GEO, Zenodo, HTAN and the
-BioImage Archive. Work
+in `paper/`.
+
+The catalog covers **247 datasets across 43 cancer types and 16 platforms**.
+Of these, **[200 have verified source links](https://www.oncomap.org/catalog?status=verified) (81.0%)**.
+The remaining 47 comprise 2 human-reviewed records and 45 machine drafts.
+
+The catalog includes 173 spatial transcriptomics records and 74 spatial
+proteomics records. A single study can contribute multiple assays or
+sections. Check the source publication, access terms and reuse notes before
+combining records or counting independent patients.
+
+Work
 still gated on external accounts: minting the Zenodo v0.1 DOI
 ([`docs/RELEASE.md`](docs/RELEASE.md)) and connecting the host for
 www.oncomap.org ([`docs/DEPLOY.md`](docs/DEPLOY.md)).

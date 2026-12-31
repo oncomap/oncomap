@@ -1,0 +1,8 @@
+id: moorman-2025-coadread
+doi: 10.1038/s41586-024-08150-0
+pmid: "39478232"
+title: "Progressive plasticity during colorectal cancer metastasis"
+year: 2025
+venue: "Nature"
+datasets:
+  - mxif-coadread-htan-msk

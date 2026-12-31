@@ -5,10 +5,15 @@ cancer_type_ncit: C9245
 tissue: "UBERON:0000310"
 modality: spatial_transcriptomics
 platform: visium
+n_samples: 6
 accession:
   - 10.5281/zenodo.4739739
 access: open
 reuse_notes: >-
-  Machine-drafted by the Zenodo harvester. Citable DOI (resolvable via doi.org). Zenodo carries no organism/assay fields, so platform was detected as visium and cancer_type classified as BRCA from the record title/description, non-human organism markers were screened out, and the type term is required in the title. Confirm the sample count, tissue detail, histology and human provenance, and link the source paper before promoting past machine_draft.
+  The authors identify the article by title. All six Visium section IDs in metadata.tar.gz
+  match the Wu CELLxGENE breast cancer collection. These are the same sections in two
+  repositories. Exclude the dissociated single-cell arm.
 deposition_year: 2021
-curation_status: machine_draft
+source_paper: wu-2021-brca
+last_verified: "2026-12-31"
+curation_status: verified

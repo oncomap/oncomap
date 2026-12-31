@@ -1,0 +1,7 @@
+id: whipman-2025-ovt
+doi: 10.1158/1538-7445.am2025-5540
+title: "Abstract 5540: Deconstructing the lethality of recurrence in ovarian cancer through multi-modal spatiotemporal analysis"
+year: 2025
+venue: "Cancer Research (conference abstract)"
+datasets:
+  - visium-hgsoc-zenodo-zenodo-19330230

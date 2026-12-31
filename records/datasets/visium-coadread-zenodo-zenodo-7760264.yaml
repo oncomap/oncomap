@@ -5,10 +5,15 @@ cancer_type_ncit: C5105
 tissue: "UBERON:0001155"
 modality: spatial_transcriptomics
 platform: visium
+n_samples: 14
 accession:
   - 10.5281/zenodo.7760264
 access: open
 reuse_notes: >-
-  Machine-drafted by the Zenodo harvester. Citable DOI (resolvable via doi.org). Zenodo carries no organism/assay fields, so platform was detected as visium and cancer_type classified as COADREAD from the record title/description, non-human organism markers were screened out, and the type term is required in the title. Confirm the sample count, tissue detail, histology and human provenance, and link the source paper before promoting past machine_draft.
+  The authors name the published colorectal cancer study. All seven specimen codes and
+  both Visium replicates per specimen match the Valdeolivas CELLxGENE collection. Count
+  the 14 replicates once across repositories. Exclude external validation cohorts.
 deposition_year: 2023
-curation_status: machine_draft
+source_paper: valdeolivas-2024-coadread
+last_verified: "2026-12-31"
+curation_status: verified

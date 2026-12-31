@@ -64,6 +64,9 @@ export default function Landing() {
     ["Platforms", facets.platform.length],
     ["Modalities", facets.modality.length],
   ];
+  const verifiedCount = datasets.filter(
+    (d) => d.curation_status === "verified",
+  ).length;
   const cancers = topCancerTypes(datasets, 8);
   const platforms = KEY_PLATFORMS.filter((p) => facets.platform.includes(p));
 
@@ -130,9 +133,8 @@ export default function Landing() {
             of <strong>datasets, papers, methods, and groups</strong> that
             answers, in seconds, &ldquo;what public spatial data exists for my
             cancer type, platform, and modality, and can I reuse it?&rdquo;
-            Every record is coded in OncoTree and UBERON and graded by a
-            three-tier curation trust gate, so you can tell verified, reusable
-            data from an unreviewed draft before spending any time.
+            Each record uses OncoTree and UBERON codes. Check its curation
+            status, access terms and reuse notes before planning an analysis.
           </p>
         </section>
 
@@ -204,7 +206,7 @@ export default function Landing() {
           </ul>
           <p className="prose" style={{ marginTop: "10px" }}>
             <Link to="/catalog?status=verified" className="acc">
-              Jump to verified datasets &rarr;
+              Jump to verified datasets ({verifiedCount.toLocaleString()}) &rarr;
             </Link>
           </p>
         </section>

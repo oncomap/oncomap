@@ -5,10 +5,16 @@ cancer_type_ncit: C2926
 tissue: "UBERON:0002048"
 modality: spatial_transcriptomics
 platform: visium
+n_samples: 2
+n_patients: 1
 accession:
   - 10.5281/zenodo.15053161
 access: on_request
 reuse_notes: >-
-  Machine-drafted by the Zenodo harvester. Citable DOI (resolvable via doi.org). Zenodo carries no organism/assay fields, so platform was detected as visium and cancer_type classified as NSCLC from the record title/description, non-human organism markers were screened out, and the type term is required in the title. Confirm the sample count, tissue detail, histology and human provenance, and link the source paper before promoting past machine_draft.
+  Porciello et al. and the deposit describe Visium of one NSCLC patient. A1 is the
+  pretreatment brain metastasis and B1 the post-treatment lung primary. Tissue and timing
+  differ. Access is by request.
 deposition_year: 2025
-curation_status: machine_draft
+source_paper: porciello-2025-nsclc
+last_verified: "2026-12-27"
+curation_status: verified

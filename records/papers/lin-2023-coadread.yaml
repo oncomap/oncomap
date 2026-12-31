@@ -1,0 +1,11 @@
+id: lin-2023-coadread
+doi: 10.1016/j.cell.2022.12.028
+pmid: "36669472"
+title: "Multiplexed 3D atlas of state transitions and immune interaction in colorectal cancer"
+year: 2023
+venue: "Cell"
+datasets:
+  - codex-coadread-htan-tnp-sardana
+  - cycif-coadread-htan-hms
+  - cycif-coadread-htan-tnp-sardana
+  - mihc-coadread-htan-tnp-sardana

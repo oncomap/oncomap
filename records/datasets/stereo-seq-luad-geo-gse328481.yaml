@@ -12,8 +12,10 @@ accession:
   - GSE328481
 access: open
 reuse_notes: >-
-  Machine-drafted, then reviewed against the GEO series record (accession resolves; organism human; sample count matches GEO).
-  Platform confirmed as Stereo-seq (design: "Stereo-seq was performed ...
-  Stereo-XCR-seq"). 11 LUAD patient tissues.
+  GEO links the Zhan et al. paper to 11 human lung adenocarcinoma samples profiled by
+  Stereo-XCR-seq on Stereo-seq chips. Processed data are public. Raw reads require
+  controlled GSA access under HRA013757 and HRA018548.
 deposition_year: 2026
-curation_status: human_reviewed
+source_paper: zhan-2026-luad
+last_verified: "2026-12-27"
+curation_status: verified

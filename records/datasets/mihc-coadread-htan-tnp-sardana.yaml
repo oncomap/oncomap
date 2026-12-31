@@ -1,5 +1,5 @@
 id: mihc-coadread-htan-tnp-sardana
-title: "HTAN TNP SARDANA mihc spatial proteomics of COADREAD"
+title: "HTAN TNP SARDANA mIHC spatial proteomics of COADREAD (Lin et al., 2023)"
 cancer_type: COADREAD
 tissue: "UBERON:0001155"
 modality: spatial_proteomics
@@ -9,5 +9,12 @@ accession:
   - SYNAPSE:syn26433422
 access: controlled
 reuse_notes: >-
-  Machine-drafted from the public HTAN Data Portal metadata (data.humantumoratlas.org). HTAN TNP SARDANA mihc spatial proteomics; cancer_type COADREAD derived from the ICD-O organ + morphology of 1 participant(s) / 3 biospecimen(s). The HTAN data files are largely access-controlled (dbGaP), so this is a pointer: the accession is a resolvable Synapse entity, obtain data via HTAN. Confirm the spatial-only sample count and any subtype before promoting.
-curation_status: machine_draft
+  HTAN flags the accession file as “No - Channels QC”. Review channel quality before any
+  quantitative use. SARDANA multiplex immunohistochemistry for the colorectal atlas case
+  shared with CODEX and CyCIF. This is a supporting assay, not another patient. The
+  accession represents HTAN file HTA13_1_9122. The publication manifest links 45 of 45
+  files in this atlas group to 3 biospecimen IDs from 1 of 1 registered participants.
+  Counts cover only the linked subset. Check file-level access with HTAN.
+source_paper: lin-2023-coadread
+last_verified: "2026-12-28"
+curation_status: verified

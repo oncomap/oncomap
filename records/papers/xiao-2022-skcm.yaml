@@ -1,0 +1,8 @@
+id: xiao-2022-skcm
+doi: 10.1038/s43856-022-00197-2
+pmid: "36281356"
+title: "Multiplexed imaging mass cytometry reveals distinct tumor-immune microenvironments linked to immunotherapy responses in melanoma"
+year: 2022
+venue: "Communications medicine"
+datasets:
+  - imc-skcm-zenodo-zenodo-6838169

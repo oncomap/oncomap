@@ -1,0 +1,8 @@
+id: xu-2024-hgsoc
+doi: 10.1126/sciadv.adk8805
+pmid: "38630822"
+title: "Spatiotemporal architecture of immune cells and cancer-associated fibroblasts in high-grade serous ovarian carcinoma"
+year: 2024
+venue: "Science advances"
+datasets:
+  - imc-hgsoc-zenodo-zenodo-7618945

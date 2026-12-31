@@ -1,0 +1,8 @@
+id: andersson-2021-brca
+doi: 10.1038/s41467-021-26271-2
+pmid: "34650042"
+title: "Spatial deconvolution of HER2-positive breast cancer delineates tumor-associated cell type interactions"
+year: 2021
+venue: "Nature communications"
+datasets:
+  - visium-brca-zenodo-zenodo-15494622

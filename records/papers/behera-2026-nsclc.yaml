@@ -1,0 +1,9 @@
+id: behera-2026-nsclc
+doi: 10.1016/j.xcrm.2026.103013
+pmid: "42664957"
+title: "Pan-tumor spatial transcriptomics reveals conserved properties of tumor organization"
+year: 2026
+venue: "Cell reports. Medicine"
+datasets:
+  - codex-sclc-zenodo-zenodo-16851985
+  - codex-sclc-zenodo-zenodo-20722579

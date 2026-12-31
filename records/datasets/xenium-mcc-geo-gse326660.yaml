@@ -10,8 +10,10 @@ accession:
   - GSE326660
 access: open
 reuse_notes: >-
-  Machine-drafted, then reviewed against the GEO series record (accession resolves; organism human; sample count matches GEO).
-  Platform confirmed as 10x Xenium from Series_overall_design ("Xenium in situ
-  gene expression profiling ... FFPE tumor sections from MCC patients").
+  GEO and Asano et al. identify six human Merkel cell carcinoma Xenium samples using a
+  custom 480-gene panel. The companion single-cell TCR sequencing series is a separate
+  assay.
 deposition_year: 2026
-curation_status: human_reviewed
+source_paper: asano-2026-mcc
+last_verified: "2026-12-27"
+curation_status: verified

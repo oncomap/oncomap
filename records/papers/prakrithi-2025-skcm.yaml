@@ -1,0 +1,7 @@
+id: prakrithi-2025-skcm
+doi: 10.1101/2025.07.25.666708
+title: "Integrating 12 Spatial and Single Cell Technologies to Characterise Tumour Neighbourhoods and Cellular Interactions in three Skin Cancer Types"
+year: 2025
+venue: "bioRxiv (preprint)"
+datasets:
+  - cosmx-skcm-geo-gse221390

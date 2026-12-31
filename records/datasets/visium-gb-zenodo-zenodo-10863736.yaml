@@ -9,6 +9,11 @@ accession:
   - 10.5281/zenodo.10863736
 access: open
 reuse_notes: >-
-  Machine-drafted by the Zenodo harvester. Citable DOI (resolvable via doi.org). Zenodo carries no organism/assay fields, so platform was detected as visium and cancer_type classified as GB from the record title/description, non-human organism markers were screened out, and the type term is required in the title. Confirm the sample count, tissue detail, histology and human provenance, and link the source paper before promoting past machine_draft.
+  Drexler et al. cite this Visium deposit for the human glioblastoma component of their
+  glioma study. The archive title differs from the final paper. Retain specimen
+  identifiers across the T and R archives and do not infer independent patients from file
+  counts.
 deposition_year: 2024
-curation_status: machine_draft
+source_paper: drexler-2024-gb
+last_verified: "2026-12-27"
+curation_status: verified

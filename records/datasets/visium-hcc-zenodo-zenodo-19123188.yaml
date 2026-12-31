@@ -9,6 +9,10 @@ accession:
   - 10.5281/zenodo.19123188
 access: open
 reuse_notes: >-
-  Machine-drafted by the Zenodo harvester. Citable DOI (resolvable via doi.org). Zenodo carries no organism/assay fields, so platform was detected as visium and cancer_type classified as HCC from the record title/description, non-human organism markers were screened out, and the type term is required in the title. Confirm the sample count, tissue detail, histology and human provenance, and link the source paper before promoting past machine_draft.
+  The deposit identifies the hepatocellular carcinoma preprint by title and DOI. Use
+  Visium-ST.zip for the Visium assay. Exclude the parallel CODEX measurements. The 48
+  fields do not establish a patient count.
 deposition_year: 2026
-curation_status: machine_draft
+source_paper: wu-2025-hcc
+last_verified: "2026-12-31"
+curation_status: verified

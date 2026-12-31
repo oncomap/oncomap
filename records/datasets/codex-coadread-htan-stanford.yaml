@@ -1,5 +1,5 @@
 id: codex-coadread-htan-stanford
-title: "HTAN Stanford codex spatial proteomics of COADREAD"
+title: "HTAN Stanford CODEX spatial proteomics of COADREAD (Becker et al., 2022)"
 cancer_type: COADREAD
 tissue: "UBERON:0001155"
 modality: spatial_proteomics
@@ -9,5 +9,11 @@ accession:
   - SYNAPSE:syn53168612
 access: controlled
 reuse_notes: >-
-  Machine-drafted from the public HTAN Data Portal metadata (data.humantumoratlas.org). HTAN Stanford codex spatial proteomics; cancer_type COADREAD derived from the ICD-O organ + morphology of 1 participant(s) / 1 biospecimen(s). The HTAN data files are largely access-controlled (dbGaP), so this is a pointer: the accession is a resolvable Synapse entity, obtain data via HTAN. Confirm the spatial-only sample count and any subtype before promoting.
-curation_status: machine_draft
+  The Stanford CODEX files represent regions of one colorectal carcinoma specimen. Exclude
+  the broader adenoma and normal cohorts. The accession represents HTAN file
+  HTA10_11_112013001. The publication manifest links 82 of 82 files in this atlas group to
+  1 biospecimen IDs from 1 of 1 registered participants. Counts cover only the linked
+  subset. Check file-level access with HTAN.
+source_paper: becker-2022-coadread
+last_verified: "2026-12-28"
+curation_status: verified

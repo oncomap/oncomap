@@ -178,6 +178,20 @@ describe("Landing", () => {
     ).toBe("/catalog?status=verified");
   });
 
+  it("counts only verified records in the filtered catalog link", () => {
+    renderLanding({
+      ...SITE,
+      datasets: [
+        ...SITE.datasets,
+        { ...dsLite("GB", "Glioblastoma"), curation_status: "machine_draft" },
+        { ...dsLite("GB", "Glioblastoma"), curation_status: "human_reviewed" },
+      ],
+    });
+    expect(
+      screen.getByRole("link", { name: /Jump to verified datasets \(3\)/ }),
+    ).toHaveAttribute("href", "/catalog?status=verified");
+  });
+
   it("keeps the document title as the bare site name", () => {
     renderLanding();
     expect(document.title).toBe("OncoMap");

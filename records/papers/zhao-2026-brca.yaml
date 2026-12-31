@@ -1,0 +1,7 @@
+id: zhao-2026-brca
+doi: 10.64898/2026.03.17.712495
+title: "Spatio-temporal mapping of immune cell dynamics during human sequential lymph node metastasis"
+year: 2026
+venue: "bioRxiv (preprint)"
+datasets:
+  - xenium-brca-geo-gse328422

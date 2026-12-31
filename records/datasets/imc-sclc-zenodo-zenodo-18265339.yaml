@@ -1,13 +1,19 @@
 id: imc-sclc-zenodo-zenodo-18265339
 title: "Imaging Mass Cytometry dataset of lymph node tissue of patients undergoing curative-intent resection for non-small cell lung cancer"
-cancer_type: SCLC
-tissue: "UBERON:0002048"
+cancer_type: NSCLC
+cancer_type_ncit: C2926
+tissue: "UBERON:0000029"
 modality: spatial_proteomics
 platform: imc
 accession:
   - 10.5281/zenodo.18265339
 access: open
 reuse_notes: >-
-  Machine-drafted by the Zenodo harvester. Citable DOI (resolvable via doi.org). Zenodo carries no organism/assay fields, so platform was detected as imc and cancer_type classified as SCLC from the record title/description, non-human organism markers were screened out, and the type term is required in the title. Confirm the sample count, tissue detail, histology and human provenance, and link the source paper before promoting past machine_draft.
+  The revised preprint explicitly cites Zenodo 18265339 for regional lymph node imaging.
+  The deposit specifies resected NSCLC, a 40-antibody panel and Hyperion imaging. The
+  README distinguishes raw files, segmentation and the derived SpatialExperiment. The
+  larger multimodal study includes sequencing. Do not assume every node underwent IMC.
 deposition_year: 2026
-curation_status: machine_draft
+source_paper: xi-2026-nsclc
+last_verified: "2026-12-31"
+curation_status: verified

@@ -1,0 +1,8 @@
+id: behar-2026-brca
+doi: 10.2147/bctt.s569936
+pmid: "42006742"
+title: "Single-Cell Profiling Reveals a Treg-Rich, NK Cell-Depleted Immune Microenvironment in Triple-Negative Breast Cancer with High-Glucocorticoid Receptor Expression"
+year: 2026
+venue: "Breast cancer (Dove Medical Press)"
+datasets:
+  - imc-brca-zenodo-zenodo-17058670

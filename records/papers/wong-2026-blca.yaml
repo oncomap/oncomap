@@ -1,0 +1,8 @@
+id: wong-2026-blca
+doi: 10.1038/s41467-026-71471-3
+pmid: "42009646"
+title: "Chemotherapy-induced activation of caspase-1 and IL-1α release by cancer cells remotely skews myelopoiesis to drive pro tumorigenic systemic neutrophil-dominant inflammation"
+year: 2026
+venue: "Nature communications"
+datasets:
+  - xenium-blca-geo-gse305629

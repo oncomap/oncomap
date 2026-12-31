@@ -4,10 +4,16 @@ cancer_type: HGSOC
 tissue: "UBERON:0000992"
 modality: spatial_transcriptomics
 platform: cosmx
+n_samples: 1
+n_patients: 1
 accession:
   - 10.5281/zenodo.10048057
 access: open
 reuse_notes: >-
-  Machine-drafted by the Zenodo harvester. Citable DOI (resolvable via doi.org). Zenodo carries no organism/assay fields, so platform was detected as cosmx and cancer_type classified as HGSOC from the record title/description, non-human organism markers were screened out, and the type term is required in the title. Confirm the sample count, tissue detail, histology and human provenance, and link the source paper before promoting past machine_draft.
+  Denisenko et al. report one human high-grade serous ovarian carcinoma sample assayed by
+  CosMx. This is the SP5 imaging archive and analysis code. The same study also
+  contributed Visium GSE211956. Do not pool these as independent cohorts.
 deposition_year: 2023
-curation_status: machine_draft
+source_paper: denisenko-2024-hgsoc
+last_verified: "2026-12-27"
+curation_status: verified

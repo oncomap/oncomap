@@ -9,6 +9,11 @@ accession:
   - 10.5281/zenodo.17653012
 access: on_request
 reuse_notes: >-
-  Machine-drafted by the Zenodo harvester. Citable DOI (resolvable via doi.org). Zenodo carries no organism/assay fields, so platform was detected as xenium and cancer_type classified as COADREAD from the record title/description, non-human organism markers were screened out, and the type term is required in the title. Confirm the sample count, tissue detail, histology and human provenance, and link the source paper before promoting past machine_draft.
+  The restricted deposit matches the preprint title, author and paired disease context of
+  colorectal primaries and brain metastases. Scope is the Xenium matrices. Exclude Visium
+  and single-cell RNA data and do not transfer the full study count to Xenium. Public
+  metadata only.
 deposition_year: 2025
-curation_status: machine_draft
+source_paper: sathe-2025-coadread
+last_verified: "2026-12-31"
+curation_status: verified

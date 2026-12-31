@@ -1,0 +1,8 @@
+id: kelley-2026-chol
+doi: 10.1158/1078-0432.ccr-25-3987
+pmid: "42599167"
+title: "A Phase II Trial of Pembrolizumab plus Granulocyte-Macrophage Colony-Stimulating Factor in Advanced Biliary Cancer"
+year: 2026
+venue: "Clinical cancer research : an official journal of the American Association for Cancer Research"
+datasets:
+  - visium-chol-geo-gse316402

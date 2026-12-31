@@ -1,15 +1,22 @@
 id: xenium-brca-geo-gse325196
-title: "Single Nuclei and Spatial Transcriptomic Datasets in Brain Metastases"
+title: "Visium profiles of breast cancer brain metastases in GSE325196"
 cancer_type: BRCA
 cancer_type_ncit: C9245
-tissue: "UBERON:0000310"
+tissue: "UBERON:0000955"
 modality: spatial_transcriptomics
-platform: xenium
-n_samples: 35
+platform: visium
+n_samples: 8
 accession:
   - GSE325196
 access: open
 reuse_notes: >-
-  Machine-drafted by the GEO spatial harvester. Accession returned live by NCBI E-utilities (organism Homo sapiens). Platform detected as xenium from the GEO series title/summary ("breast cancer" query). n_samples is the GEO series total and may include non-spatial assays; confirm the spatial-only count, tissue detail and histology, and link the source paper before promoting past machine_draft.
+  The paper and series identify brain metastases. Of 35 entries, 23 are single-nucleus and
+  12 are Visium. Breast cancer annotations select GSM9597725, GSM9597727, GSM9597730,
+  GSM9597731 and GSM9597733 through GSM9597736. These eight Visium entries cover six
+  specimen codes because 16-0239 and 19-0145 each have frozen and FFPE material. Only
+  16-0239 overlaps the separate Xenium series GSE325935. BRCA refers to the primary
+  cancer.
 deposition_year: 2026
-curation_status: machine_draft
+source_paper: khatri-2026-brca
+last_verified: "2026-12-31"
+curation_status: verified

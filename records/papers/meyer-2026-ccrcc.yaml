@@ -1,0 +1,9 @@
+id: meyer-2026-ccrcc
+doi: 10.64898/2026.03.02.26347390
+title: "A spatial multi-omic portrait of survival outcome for clear cell renal cell carcinoma"
+year: 2026
+venue: "medRxiv (preprint)"
+datasets:
+  - imc-ccrcc-zenodo-zenodo-18701672
+  - imc-ccrcc-zenodo-zenodo-18701747
+  - imc-ccrcc-zenodo-zenodo-18701781

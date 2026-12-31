@@ -9,6 +9,10 @@ accession:
   - 10.5281/zenodo.11198494
 access: open
 reuse_notes: >-
-  Machine-drafted by the Zenodo harvester. Citable DOI (resolvable via doi.org). Zenodo carries no organism/assay fields, so platform was detected as merfish and cancer_type classified as NSCLC from the record title/description, non-human organism markers were screened out, and the type term is required in the title. Confirm the sample count, tissue detail, histology and human provenance, and link the source paper before promoting past machine_draft.
+  Chen et al. identify MERFISH in human non-small cell lung cancer. This deposit also
+  contains GeoMx, RNA in situ and protein measurements. Use the tx_merfish transcript
+  files for this record. The larger imaging cohort is not the MERFISH denominator.
 deposition_year: 2024
-curation_status: machine_draft
+source_paper: chen-2024-nsclc
+last_verified: "2026-12-27"
+curation_status: verified

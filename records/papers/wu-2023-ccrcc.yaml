@@ -1,0 +1,8 @@
+id: wu-2023-ccrcc
+doi: 10.1038/s41467-023-37211-7
+pmid: "36973268"
+title: "Epigenetic and transcriptomic characterization reveals progression markers and essential pathways in clear cell renal cell carcinoma"
+year: 2023
+venue: "Nature communications"
+datasets:
+  - visium-ccrcc-htan-wustl
