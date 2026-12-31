@@ -1,0 +1,7 @@
+id: xi-2026-nsclc
+doi: 10.64898/2026.01.12.25343268
+title: "Multimodal single-cell spatial profiling reveals altered T cell immunity and B-cell follicular architecture in non-metastatic lymph nodes of advanced NSCLC patients"
+year: 2026
+venue: "medRxiv (preprint)"
+datasets:
+  - imc-sclc-zenodo-zenodo-18265339

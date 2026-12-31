@@ -10,6 +10,10 @@ accession:
   - GSE326226
 access: open
 reuse_notes: >-
-  Machine-drafted by the GEO spatial harvester. Accession returned live by NCBI E-utilities (organism Homo sapiens). Platform detected as xenium from the GEO series title/summary ("bladder cancer" query). n_samples is the GEO series total and may include non-spatial assays; confirm the spatial-only count, tissue detail and histology, and link the source paper before promoting past machine_draft.
+  Yu et al. identify GSE326226 in Data Availability. GEO and the article agree on five
+  additional human bladder tumors for Xenium Prime 5K validation. Exclude the 22 Visium
+  tumors and cell lines.
 deposition_year: 2026
-curation_status: machine_draft
+source_paper: yu-2026-blca
+last_verified: "2026-12-28"
+curation_status: verified

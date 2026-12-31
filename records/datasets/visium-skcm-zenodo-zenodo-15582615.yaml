@@ -1,14 +1,19 @@
 id: visium-skcm-zenodo-zenodo-15582615
-title: "Spatial gene expression and microenvironmental changes in the transition of nevus to melanoma"
+title: "Imaging mass cytometry of nevus-associated melanoma"
 cancer_type: SKCM
 cancer_type_ncit: C3510
 tissue: "UBERON:0002097"
-modality: spatial_transcriptomics
-platform: visium
+modality: spatial_proteomics
+platform: imc
 accession:
   - 10.5281/zenodo.15582615
 access: open
 reuse_notes: >-
-  Machine-drafted by the Zenodo harvester. Citable DOI (resolvable via doi.org). Zenodo carries no organism/assay fields, so platform was detected as visium and cancer_type classified as SKCM from the record title/description, non-human organism markers were screened out, and the type term is required in the title. Confirm the sample count, tissue detail, histology and human provenance, and link the source paper before promoting past machine_draft.
+  The deposit contains IMC region files and explicitly connects them to GSE298774 through
+  shared patient numbers. That series cites the Kreuger paper and contains the separate
+  Visium arm. The paper describes both measurements in nevus-associated melanoma. This DOI
+  covers IMC only. Check region and slide identifiers before pairing across assays.
 deposition_year: 2025
-curation_status: machine_draft
+source_paper: kreuger-2026-skcm
+last_verified: "2026-12-31"
+curation_status: verified

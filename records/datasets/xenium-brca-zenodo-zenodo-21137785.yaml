@@ -1,5 +1,5 @@
 id: xenium-brca-zenodo-zenodo-21137785
-title: "Xenium breast cancer spatial transcriptomics subset (ProSeg test fixture)"
+title: "Janesick breast Xenium derivative for Galaxy ProSeg testing"
 cancer_type: BRCA
 cancer_type_ncit: C9245
 tissue: "UBERON:0000310"
@@ -9,6 +9,11 @@ accession:
   - 10.5281/zenodo.21137785
 access: open
 reuse_notes: >-
-  Machine-drafted by the Zenodo harvester. Citable DOI (resolvable via doi.org). Zenodo carries no organism/assay fields, so platform was detected as xenium and cancer_type classified as BRCA from the record title/description, non-human organism markers were screened out, and the type term is required in the title. Confirm the sample count, tissue detail, histology and human provenance, and link the source paper before promoting past machine_draft.
+  The submitter specifies SpatialData Sandbox breast Xenium. Its breast Xenium entry
+  xenium_rep1_io cites Janesick et al. This Galaxy test fixture contains only 75 cells and
+  3,000 transcripts by the deposit description. Use for software testing only. No
+  independent cohort, full-section inference or exact cell-to-original crosswalk.
 deposition_year: 2026
-curation_status: machine_draft
+source_paper: janesick-2023-brca
+last_verified: "2026-12-31"
+curation_status: verified

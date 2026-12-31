@@ -1,0 +1,8 @@
+id: de-zuani-2024-nsclc
+doi: 10.1038/s41467-024-48700-8
+pmid: "38782901"
+title: "Single-cell and spatial transcriptomics analysis of non-small cell lung cancer"
+year: 2024
+venue: "Nature communications"
+datasets:
+  - visium-nsclc-ae-e-mtab-13530

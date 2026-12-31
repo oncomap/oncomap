@@ -1,0 +1,7 @@
+id: aburajab-2026-coadread
+doi: 10.64898/2026.07.29.741338
+title: "Custom Probe-Based Spatial Transcriptomics Enables Microbiome Detection in FFPE Colorectal Cancer Tissue"
+year: 2026
+venue: "bioRxiv (preprint)"
+datasets:
+  - visium-coadread-geo-gse334323

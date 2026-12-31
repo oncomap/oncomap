@@ -1,0 +1,8 @@
+id: chen-2024-nsclc
+doi: 10.1038/s41590-024-01792-2
+pmid: "38503922"
+title: "Human lung cancer harbors spatially organized stem-immunity hubs associated with response to immunotherapy"
+year: 2024
+venue: "Nature immunology"
+datasets:
+  - merfish-nsclc-zenodo-zenodo-11198494

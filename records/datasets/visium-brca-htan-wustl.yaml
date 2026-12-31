@@ -1,13 +1,20 @@
 id: visium-brca-htan-wustl
-title: "HTAN WUSTL visium spatial transcriptomics of BRCA"
+title: "HTAN WUSTL 10X Visium spatial transcriptomics of BRCA (Iglesia et al., 2024)"
 cancer_type: BRCA
 tissue: "UBERON:0000310"
 modality: spatial_transcriptomics
 platform: visium
-n_patients: 22
+n_patients: 13
 accession:
   - SYNAPSE:syn53215767
 access: controlled
 reuse_notes: >-
-  Machine-drafted from the public HTAN Data Portal metadata (data.humantumoratlas.org). HTAN WUSTL visium spatial transcriptomics; cancer_type BRCA derived from the ICD-O organ + morphology of 22 participant(s) / 54 biospecimen(s). The HTAN data files are largely access-controlled (dbGaP), so this is a pointer: the accession is a resolvable Synapse entity, obtain data via HTAN. Confirm the spatial-only sample count and any subtype before promoting.
-curation_status: machine_draft
+  Breast Visium sections linked to Iglesia et al., including shared WUSTL files. Exclude
+  sections linked only to other studies. Do not pool with the CODEX arm as independent
+  patients. The accession represents HTAN file HTA12_140_1000. The publication manifest
+  links 330 of 594 files in this atlas group to 33 biospecimen IDs from 13 of 22
+  registered participants. Counts cover only the linked subset. Check file-level access
+  with HTAN.
+source_paper: iglesia-2024-brca
+last_verified: "2026-12-28"
+curation_status: verified

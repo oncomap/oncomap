@@ -1,0 +1,8 @@
+id: meyer-2025-brca
+doi: 10.1016/j.ccell.2025.06.019
+pmid: "40680742"
+title: "A stratification system for breast cancer based on basoluminal tumor cells and spatial tumor architecture"
+year: 2025
+venue: "Cancer cell"
+datasets:
+  - imc-brca-zenodo-zenodo-10942609

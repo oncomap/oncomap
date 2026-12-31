@@ -4,10 +4,15 @@ cancer_type: BLCA
 tissue: "UBERON:0001255"
 modality: spatial_proteomics
 platform: imc
+n_patients: 1
 accession:
   - 10.5281/zenodo.6251221
 access: open
 reuse_notes: >-
-  Machine-drafted by the Zenodo harvester. Citable DOI (resolvable via doi.org). Zenodo carries no organism/assay fields, so platform was detected as imc and cancer_type classified as BLCA from the record title/description, non-human organism markers were screened out, and the type term is required in the title. Confirm the sample count, tissue detail, histology and human provenance, and link the source paper before promoting past machine_draft.
+  The paper cites concept DOI 10.5281/zenodo.6251220, which includes version 6251221. Four
+  IMC regions come from a pelvic mass biopsy in one metastatic sarcomatoid urothelial
+  carcinoma case. BLCA denotes the bladder primary.
 deposition_year: 2022
-curation_status: machine_draft
+source_paper: alnajar-2022-blca
+last_verified: "2026-12-31"
+curation_status: verified

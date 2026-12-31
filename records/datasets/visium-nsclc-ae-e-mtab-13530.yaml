@@ -5,10 +5,17 @@ cancer_type_ncit: C2926
 tissue: "UBERON:0002048"
 modality: spatial_transcriptomics
 platform: visium
+n_patients: 8
+n_samples: 40
 accession:
   - E-MTAB-13530
 access: open
 reuse_notes: >-
-  Machine-drafted by the ArrayExpress/BioStudies harvester. E-MTAB accession; study Organism attribute is Homo sapiens. Platform detected as visium and cancer_type classified as NSCLC from a distinctive disease term in the study title/description. Confirm the spatial-only sample count, tissue detail and histology, and link the source paper before promoting past machine_draft.
+  The paper identifies E-MTAB-13530 for spatial profiling. The SDRF has 40 unique Visium
+  source names across 160 sequencing rows. Twenty tumor and 16 adjacent sections come from
+  eight NSCLC patients. Four healthy sections come from two other donors. The sample count
+  includes controls.
 deposition_year: 2024
-curation_status: machine_draft
+source_paper: de-zuani-2024-nsclc
+last_verified: "2026-12-31"
+curation_status: verified

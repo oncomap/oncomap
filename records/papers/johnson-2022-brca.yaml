@@ -1,0 +1,9 @@
+id: johnson-2022-brca
+doi: 10.1016/j.xcrm.2022.100525
+pmid: "35243422"
+title: "An omic and multidimensional spatial atlas from serial biopsies of an evolving metastatic breast cancer"
+year: 2022
+venue: "Cell reports. Medicine"
+datasets:
+  - cycif-brca-htan-ohsu
+  - mihc-brca-htan-ohsu

@@ -1,0 +1,8 @@
+id: zhan-2026-luad
+doi: 10.1038/s41467-026-75405-x
+pmid: "42547508"
+title: "Uncovering ectopic GC-like niches for tumor reactive lymphocyte priming in lung adenocarcinoma using Stereo-XCR-seq"
+year: 2026
+venue: "Nature communications"
+datasets:
+  - stereo-seq-luad-geo-gse328481

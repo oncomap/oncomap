@@ -1,13 +1,19 @@
 id: mihc-brca-htan-tnp-tma
-title: "HTAN TNP - TMA mihc spatial proteomics of BRCA"
+title: "HTAN TMA-TNP breast core E6, Phase 1 multiplex IHC sections 06 and 12"
 cancer_type: BRCA
 tissue: "UBERON:0000310"
 modality: spatial_proteomics
 platform: mihc
-n_patients: 42
 accession:
-  - SYNAPSE:syn26341994
+  - SYNAPSE:syn26342062
+  - SYNAPSE:syn26342190
 access: controlled
 reuse_notes: >-
-  Machine-drafted from the public HTAN Data Portal metadata (data.humantumoratlas.org). HTAN TNP - TMA mihc spatial proteomics; cancer_type BRCA derived from the ICD-O organ + morphology of 42 participant(s) / 216 biospecimen(s). The HTAN data files are largely access-controlled (dbGaP), so this is a pointer: the accession is a resolvable Synapse entity, obtain data via HTAN. Confirm the spatial-only sample count and any subtype before promoting.
-curation_status: machine_draft
+  The Phase 1 section map assigns sections 06 and 12 to the mIHC discovery panel. Restrict
+  to breast core E6 (ROI50), HTA14_3_16 and HTA14_3_28. Both HTAN channel files identify
+  the corresponding section and both images pass channel QC. One core, two cuts. Exclude
+  A1, the failed Phase 3 E6 image and all other cores. COEXIST identifies E6 as
+  triple-negative but does not say which mIHC cut it analyzed.
+source_paper: feiler-2020-brca
+last_verified: "2026-12-31"
+curation_status: verified

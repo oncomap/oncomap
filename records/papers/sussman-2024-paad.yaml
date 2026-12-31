@@ -1,0 +1,8 @@
+id: sussman-2024-paad
+doi: 10.1158/0008-5472.can-23-2352
+pmid: "38695869"
+title: "Multiplexed Imaging Mass Cytometry Analysis Characterizes the Vascular Niche in Pancreatic Cancer"
+year: 2024
+venue: "Cancer research"
+datasets:
+  - imc-paad-zenodo-zenodo-10246315

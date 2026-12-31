@@ -1,0 +1,8 @@
+id: malchiodi-2026-paad
+doi: 10.1158/2326-6066.cir-25-1481
+pmid: "42497294"
+title: "Periductal Fibroblast Density Defines Lymphocyte Exclusion via a CD44-Dependent Stromal Checkpoint in Pancreatic Cancer"
+year: 2026
+venue: "Cancer immunology research"
+datasets:
+  - imc-paad-zenodo-zenodo-10582038

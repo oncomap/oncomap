@@ -4,10 +4,15 @@ cancer_type: BRCA
 tissue: "UBERON:0000310"
 modality: spatial_proteomics
 platform: imc
+n_samples: 9
 accession:
   - 10.5281/zenodo.17058670
 access: open
 reuse_notes: >-
-  Machine-drafted by the Zenodo harvester. Citable DOI (resolvable via doi.org). Zenodo carries no organism/assay fields, so platform was detected as imc and cancer_type classified as BRCA from the record title/description, non-human organism markers were screened out, and the type term is required in the title. Confirm the sample count, tissue detail, histology and human provenance, and link the source paper before promoting past machine_draft.
+  Behar et al. cite the IMC deposit for glucocorticoid receptor stratification of
+  untreated triple-negative breast cancer. The deposit describes nine core biopsies with
+  raw MCD files and a processed SingleCellExperiment.
 deposition_year: 2025
-curation_status: machine_draft
+source_paper: behar-2026-brca
+last_verified: "2026-12-27"
+curation_status: verified

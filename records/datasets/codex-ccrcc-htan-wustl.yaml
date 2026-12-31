@@ -1,6 +1,7 @@
 id: codex-ccrcc-htan-wustl
-title: "HTAN WUSTL codex spatial proteomics of CCRCC"
-cancer_type: CCRCC
+title: "WUSTL CODEX images of two primary renal cell carcinomas"
+cancer_type: RCC
+cancer_type_ncit: C9385
 tissue: "UBERON:0002113"
 modality: spatial_proteomics
 platform: codex
@@ -9,5 +10,10 @@ accession:
   - SYNAPSE:syn61462891
 access: controlled
 reuse_notes: >-
-  Machine-drafted from the public HTAN Data Portal metadata (data.humantumoratlas.org). HTAN WUSTL codex spatial proteomics; cancer_type CCRCC derived from the ICD-O organ + morphology of 2 participant(s) / 2 biospecimen(s). The HTAN data files are largely access-controlled (dbGaP), so this is a pointer: the accession is a resolvable Synapse entity, obtain data via HTAN. Confirm the spatial-only sample count and any subtype before promoting.
-curation_status: machine_draft
+  The authors’ CODEX worksheet and HTAN agree on C3L-00970 (HTA12_256_1) and C3L-01287
+  (HTA12_51_2). The worksheet calls both RCC. GDC records both as renal cell carcinoma
+  NOS, morphology 8312/3. Use the broader RCC category. Clear-cell histology is not
+  established for the pair.
+source_paper: mo-2024-pan-cancer
+last_verified: "2026-12-31"
+curation_status: verified

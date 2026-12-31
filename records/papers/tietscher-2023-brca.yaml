@@ -1,0 +1,8 @@
+id: tietscher-2023-brca
+doi: 10.1038/s41467-022-35238-w
+pmid: "36609566"
+title: "A comprehensive single-cell map of T cell exhaustion-associated immune environments in human breast cancer"
+year: 2023
+venue: "Nature communications"
+datasets:
+  - imc-brca-zenodo-zenodo-4911135

@@ -1,0 +1,8 @@
+id: drexler-2024-gb
+doi: 10.1038/s41591-024-02969-w
+pmid: "38760585"
+title: "A prognostic neural epigenetic signature in high-grade glioma"
+year: 2024
+venue: "Nature medicine"
+datasets:
+  - visium-gb-zenodo-zenodo-10863736

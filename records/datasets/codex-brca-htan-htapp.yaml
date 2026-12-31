@@ -1,5 +1,5 @@
 id: codex-brca-htan-htapp
-title: "HTAN HTAPP codex spatial proteomics of BRCA"
+title: "HTAN HTAPP CODEX spatial proteomics of BRCA (Klughammer et al., 2024)"
 cancer_type: BRCA
 tissue: "UBERON:0000310"
 modality: spatial_proteomics
@@ -9,5 +9,11 @@ accession:
   - SYNAPSE:syn24185191
 access: controlled
 reuse_notes: >-
-  Machine-drafted from the public HTAN Data Portal metadata (data.humantumoratlas.org). HTAN HTAPP codex spatial proteomics; cancer_type BRCA derived from the ICD-O organ + morphology of 13 participant(s) / 13 biospecimen(s). The HTAN data files are largely access-controlled (dbGaP), so this is a pointer: the accession is a resolvable Synapse entity, obtain data via HTAN. Confirm the spatial-only sample count and any subtype before promoting.
-curation_status: machine_draft
+  Metastatic breast cancer CODEX sections. Biopsy sites vary. This panel overlaps the
+  HTAPP spatial atlas, including MERFISH. The accession represents HTAN file
+  HTA1_213_6752303001. The publication manifest links 1216 of 1216 files in this atlas
+  group to 13 biospecimen IDs from 13 of 13 registered participants. Counts cover only the
+  linked subset. Check file-level access with HTAN.
+source_paper: klughammer-2024-brca
+last_verified: "2026-12-28"
+curation_status: verified

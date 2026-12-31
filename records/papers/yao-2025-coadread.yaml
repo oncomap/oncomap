@@ -1,0 +1,7 @@
+id: yao-2025-coadread
+doi: 10.1158/1538-7445.am2025-664
+title: "Abstract 664: Integrated scRNAseq and spatial transcriptomic analyses identify immune correlates of response to combined BRAF/MEK/PD-1 inhibition in metastatic colorectal cancer"
+year: 2025
+venue: "Cancer Research (conference abstract)"
+datasets:
+  - xenium-coadread-zenodo-zenodo-19958545

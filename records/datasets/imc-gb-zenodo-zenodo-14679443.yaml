@@ -4,10 +4,15 @@ cancer_type: GB
 tissue: "UBERON:0000955"
 modality: spatial_proteomics
 platform: imc
+n_patients: 5
 accession:
   - 10.5281/zenodo.14679443
 access: open
 reuse_notes: >-
-  Machine-drafted by the Zenodo harvester. Citable DOI (resolvable via doi.org). Zenodo carries no organism/assay fields, so platform was detected as imc and cancer_type classified as GB from the record title/description, non-human organism markers were screened out, and the type term is required in the title. Confirm the sample count, tissue detail, histology and human provenance, and link the source paper before promoting past machine_draft.
+  Ajaib et al. report longitudinal imaging mass cytometry on glioblastoma before and after
+  treatment in five patients. The deposit includes segmentation masks and labelled spatial
+  objects. Paired sections are repeated observations.
 deposition_year: 2025
-curation_status: machine_draft
+source_paper: ajaib-2025-gb
+last_verified: "2026-12-27"
+curation_status: verified

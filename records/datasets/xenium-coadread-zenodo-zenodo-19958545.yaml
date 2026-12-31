@@ -9,6 +9,12 @@ accession:
   - 10.5281/zenodo.19958545
 access: on_request
 reuse_notes: >-
-  Machine-drafted by the Zenodo harvester. Citable DOI (resolvable via doi.org). Zenodo carries no organism/assay fields, so platform was detected as xenium and cancer_type classified as COADREAD from the record title/description, non-human organism markers were screened out, and the type term is required in the title. Confirm the sample count, tissue detail, histology and human provenance, and link the source paper before promoting past machine_draft.
+  Yao and Tang report Xenium alongside single-cell RNA for the BRAF, MEK and PD-1
+  combination study linked to PMID 36702949. The 16 biopsies in the abstract do not
+  establish the archive count. Exclude the separate single-cell object. Quarantine
+  pretreatment pairs 20/21 in run 02 and 24/28 and 34/35 in run 04 until corrected labels
+  are supplied. Restricted metadata only.
 deposition_year: 2026
-curation_status: machine_draft
+source_paper: yao-2025-coadread
+last_verified: "2026-12-31"
+curation_status: verified

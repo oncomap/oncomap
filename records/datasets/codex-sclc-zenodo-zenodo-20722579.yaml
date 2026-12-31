@@ -1,13 +1,20 @@
 id: codex-sclc-zenodo-zenodo-20722579
 title: "CODEX multiplexed immunofluorescence in non-small cell lung cancer - Part 2 of 2"
-cancer_type: SCLC
+cancer_type: NSCLC
+cancer_type_ncit: C2926
 tissue: "UBERON:0002048"
 modality: spatial_proteomics
 platform: codex
+n_samples: 4
 accession:
   - 10.5281/zenodo.20722579
 access: open
 reuse_notes: >-
-  Machine-drafted by the Zenodo harvester. Citable DOI (resolvable via doi.org). Zenodo carries no organism/assay fields, so platform was detected as codex and cancer_type classified as SCLC from the record title/description, non-human organism markers were screened out, and the type term is required in the title. Confirm the sample count, tissue detail, histology and human provenance, and link the source paper before promoting past machine_draft.
+  The paper’s data availability statement names both Zenodo records 16851985 and 20722579
+  for multiplex imaging. This part contains NSCLC arrays P2, P6, P14 and P16. The matching
+  PhenoCycler Fusion channel sheets and paper support CODEX. Treat the two parts as one
+  study. Exclude the wider pan-tumor expression cohort.
 deposition_year: 2026
-curation_status: machine_draft
+source_paper: behera-2026-nsclc
+last_verified: "2026-12-31"
+curation_status: verified

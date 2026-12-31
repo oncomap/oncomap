@@ -1,0 +1,8 @@
+id: enfield-2024-nsclc
+doi: 10.1158/2159-8290.cd-23-1380
+pmid: "38581685"
+title: "Spatial Architecture of Myeloid and T Cells Orchestrates Immune Evasion and Clinical Outcome in Lung Cancer"
+year: 2024
+venue: "Cancer discovery"
+datasets:
+  - imc-nsclc-zenodo-zenodo-12587543

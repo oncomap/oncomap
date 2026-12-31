@@ -5,9 +5,17 @@ tissue: "UBERON:0002113"
 modality: spatial_proteomics
 platform: imc
 accession:
+  - 10.5281/zenodo.23695613
   - 10.5281/zenodo.18701781
 access: on_request
 reuse_notes: >-
-  Machine-drafted by the Zenodo harvester. Citable DOI (resolvable via doi.org). Zenodo carries no organism/assay fields, so platform was detected as imc and cancer_type classified as CCRCC from the record title/description, non-human organism markers were screened out, and the type term is required in the title. Confirm the sample count, tissue detail, histology and human provenance, and link the source paper before promoting past machine_draft. NOTE: the Zenodo files are restricted (record metadata is public but the data itself is gated at source); cataloged as a pointer, access on_request.
+  The legacy T cell deposit 10.5281/zenodo.18701781 truncates its replacement DOI to
+  2369561, which resolves to unrelated material. The authors’ RCC_publication data table
+  identifies IMC concept 23695612. Version 23695613 explicitly names the myeloid, tumor
+  and T cell panels in the Meyer study. This record covers only the T cell panel. All
+  three share one restricted archive and cohort. No file identity or patient independence
+  is inferred.
 deposition_year: 2026
-curation_status: machine_draft
+source_paper: meyer-2026-ccrcc
+last_verified: "2026-12-31"
+curation_status: verified

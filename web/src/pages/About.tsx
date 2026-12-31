@@ -42,8 +42,10 @@ export default function About() {
           <li className="tier tier--verified">
             <span className="tier-name">verified</span>
             <span className="tier-desc">
-              Human-reviewed, with a live-resolving accession, a last_verified
-              date, and a linked source publication.
+              The record includes a resolvable accession, a verification date
+              and a source publication. Sources include articles, preprints,
+              conference abstracts and published section maps. Check the reuse
+              notes for the exact samples or assays covered by the link.
             </span>
           </li>
           <li className="tier tier--reviewed">

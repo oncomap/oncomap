@@ -1,0 +1,8 @@
+id: daley-2025-es
+doi: 10.1158/1078-0432.ccr-24-3882
+pmid: "40627445"
+title: "SARC028 Samples Reveal an Interplay between TGF-β, IFN Signaling, and Low HLA Class I Expression as Contributors to Ewing Sarcoma Checkpoint Blockade Resistance"
+year: 2025
+venue: "Clinical cancer research : an official journal of the American Association for Cancer Research"
+datasets:
+  - cosmx-es-zenodo-zenodo-15473184

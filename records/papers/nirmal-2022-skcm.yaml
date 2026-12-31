@@ -1,0 +1,8 @@
+id: nirmal-2022-skcm
+doi: 10.1158/2159-8290.cd-21-1357
+pmid: "35404441"
+title: "The Spatial Landscape of Progression and Immunoediting in Primary Melanoma at Single-Cell Resolution"
+year: 2022
+venue: "Cancer discovery"
+datasets:
+  - cycif-skcm-htan-hms

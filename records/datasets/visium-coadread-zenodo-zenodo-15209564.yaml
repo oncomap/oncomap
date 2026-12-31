@@ -5,10 +5,15 @@ cancer_type_ncit: C5105
 tissue: "UBERON:0001155"
 modality: spatial_transcriptomics
 platform: visium
+n_samples: 1
 accession:
   - 10.5281/zenodo.15209564
 access: on_request
 reuse_notes: >-
-  Machine-drafted by the Zenodo harvester. Citable DOI (resolvable via doi.org). Zenodo carries no organism/assay fields, so platform was detected as visium and cancer_type classified as COADREAD from the record title/description, non-human organism markers were screened out, and the type term is required in the title. Confirm the sample count, tissue detail, histology and human provenance, and link the source paper before promoting past machine_draft.
+  Andrei et al. identify this one human colorectal cancer FFPE Visium sample in their data
+  availability statement. The repository requires a data sharing agreement. Other
+  Kandinsky examples are outside this accession.
 deposition_year: 2025
-curation_status: machine_draft
+source_paper: andrei-2026-coadread
+last_verified: "2026-12-27"
+curation_status: verified

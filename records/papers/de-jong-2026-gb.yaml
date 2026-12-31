@@ -1,0 +1,8 @@
+id: de-jong-2026-gb
+doi: 10.1038/s41586-026-11234-8
+pmid: "42983086"
+title: "A spatiotemporal cancer cell trajectory underlies glioblastoma heterogeneity"
+year: 2026
+venue: "Nature"
+datasets:
+  - visium-gb-ae-e-mtab-17164

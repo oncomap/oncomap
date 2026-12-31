@@ -1,5 +1,5 @@
 id: cycif-skcm-htan-hms
-title: "HTAN HMS cycif spatial proteomics of SKCM"
+title: "HTAN HMS CyCIF spatial proteomics of SKCM (Nirmal et al., 2022)"
 cancer_type: SKCM
 tissue: "UBERON:0002097"
 modality: spatial_proteomics
@@ -9,5 +9,12 @@ accession:
   - SYNAPSE:syn25882965
 access: controlled
 reuse_notes: >-
-  Machine-drafted from the public HTAN Data Portal metadata (data.humantumoratlas.org). HTAN HMS cycif spatial proteomics; cancer_type SKCM derived from the ICD-O organ + morphology of 13 participant(s) / 22 biospecimen(s). The HTAN data files are largely access-controlled (dbGaP), so this is a pointer: the accession is a resolvable Synapse entity, obtain data via HTAN. Confirm the spatial-only sample count and any subtype before promoting.
-curation_status: machine_draft
+  HTAN flags the accession file as “No - Channels QC”. Review channel quality before any
+  quantitative use. Cutaneous melanoma CyCIF from the progression study. Use the Nirmal
+  article for the source. Some files also appear in a methods study. The accession
+  represents HTAN file HTA7_1_1000. The publication manifest links 44 of 44 files in this
+  atlas group to 22 biospecimen IDs from 13 of 13 registered participants. Counts cover
+  only the linked subset. Check file-level access with HTAN.
+source_paper: nirmal-2022-skcm
+last_verified: "2026-12-28"
+curation_status: verified

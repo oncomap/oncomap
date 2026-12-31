@@ -1,0 +1,8 @@
+id: jouinot-2025-acc
+doi: 10.1038/s41467-025-63912-2
+pmid: "41053133"
+title: "Impact of steroid differentiation on tumor microenvironment revealed by single-nucleus atlas of adrenal tumors"
+year: 2025
+venue: "Nature communications"
+datasets:
+  - visium-acc-zenodo-zenodo-10560207

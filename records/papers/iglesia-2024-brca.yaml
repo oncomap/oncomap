@@ -1,0 +1,9 @@
+id: iglesia-2024-brca
+doi: 10.1038/s43018-024-00773-6
+pmid: "39478117"
+title: "Differential chromatin accessibility and transcriptional dynamics define breast cancer subtypes and their lineages"
+year: 2024
+venue: "Nature cancer"
+datasets:
+  - codex-brca-htan-wustl
+  - visium-brca-htan-wustl

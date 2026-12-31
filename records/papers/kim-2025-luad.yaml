@@ -1,0 +1,8 @@
+id: kim-2025-luad
+doi: 10.1101/2025.02.19.637138
+title: "Simultaneous immunomodulation and epithelial-to-mesenchymal transition drives lung adenocarcinoma progression"
+year: 2025
+venue: "bioRxiv (preprint)"
+datasets:
+  - imc-luad-zenodo-zenodo-14827075
+  - imc-luad-zenodo-zenodo-14822106

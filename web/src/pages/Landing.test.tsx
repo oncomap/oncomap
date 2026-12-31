@@ -178,6 +178,29 @@ describe("Landing", () => {
     ).toBe("/catalog?status=verified");
   });
 
+  it("counts only verified records in the filtered catalog link", () => {
+    renderLanding({
+      ...SITE,
+      datasets: [
+        { ...SITE.datasets[0], last_verified: "2026-12-31" },
+        { ...SITE.datasets[1], last_verified: "2026-11-30" },
+        SITE.datasets[2],
+        {
+          ...dsLite("GB", "Glioblastoma"),
+          curation_status: "machine_draft",
+          last_verified: "2027-01-01",
+        },
+        { ...dsLite("GB", "Glioblastoma"), curation_status: "human_reviewed" },
+      ],
+    });
+    expect(
+      screen.getByText(/Latest verification 2026-12-31 · Released 2026-07-15/),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /Jump to verified datasets \(3\)/ }),
+    ).toHaveAttribute("href", "/catalog?status=verified");
+  });
+
   it("keeps the document title as the bare site name", () => {
     renderLanding();
     expect(document.title).toBe("OncoMap");

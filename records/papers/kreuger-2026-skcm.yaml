@@ -1,0 +1,8 @@
+id: kreuger-2026-skcm
+doi: 10.1158/0008-5472.can-25-2934
+pmid: "42258703"
+title: "Spatial Analysis Reveals Gene Expression and Microenvironmental Changes in the Transition of Nevus to Melanoma"
+year: 2026
+venue: "Cancer research"
+datasets:
+  - visium-skcm-zenodo-zenodo-15582615

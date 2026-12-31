@@ -5,16 +5,17 @@ cancer_type_ncit: C3099
 tissue: "UBERON:0002107"
 modality: spatial_transcriptomics
 platform: xenium
-n_samples: 18
 n_patients: 13
+n_samples: 18
 accession:
   - GSE332850
 access: open
 reuse_notes: >-
-  Machine-drafted, then reviewed against the GEO series record (accession resolves; organism human; sample count matches GEO).
-  Platform confirmed as 10x Xenium from the series title and design ("Xenium
-  Spatial Transcriptomics ... 18 FFPE sections derived from needle biopsies of
-  13 patients"). GPC3 is a hepatocellular-carcinoma marker (GPC3-CAR-T study);
-  confirm every biopsy is HCC tissue at review.
+  The Nature article explicitly assigns Xenium to GSE332850 and GeoMx to HRA010444. The 18
+  Xenium entry titles resolve to 13 distinct case codes. C003, C013, C020 and C025 have
+  repeated entries. C020 has two pretreatment sections. Preserve time point labels and
+  count each patient once.
 deposition_year: 2026
-curation_status: human_reviewed
+source_paper: zhang-2026-hcc
+last_verified: "2026-12-31"
+curation_status: verified

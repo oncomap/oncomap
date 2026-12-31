@@ -1,0 +1,7 @@
+id: na-2023-luad
+doi: 10.1101/2023.03.04.531083
+title: "Mapping cell types in the tumor microenvironment from tissue images via deep learning trained by spatial transcriptomics of lung adenocarcinoma"
+year: 2023
+venue: "bioRxiv (preprint)"
+datasets:
+  - visium-luad-zenodo-zenodo-6860210

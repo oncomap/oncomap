@@ -1,0 +1,8 @@
+id: grasset-2024-brca
+doi: 10.1038/s41388-024-03127-9
+pmid: "39164522"
+title: "Mapping the breast tumor microenvironment: proximity analysis reveals spatial relationships between macrophage subtypes and metastasis-initiating cancer cells"
+year: 2024
+venue: "Oncogene"
+datasets:
+  - imc-brca-zenodo-zenodo-10688895

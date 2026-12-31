@@ -1,13 +1,19 @@
 id: visium-ccrcc-htan-wustl
-title: "HTAN WUSTL visium spatial transcriptomics of CCRCC"
+title: "HTAN WUSTL 10X Visium spatial transcriptomics of CCRCC (Wu et al., 2023)"
 cancer_type: CCRCC
 tissue: "UBERON:0002113"
 modality: spatial_transcriptomics
 platform: visium
-n_patients: 12
+n_patients: 2
 accession:
   - SYNAPSE:syn50917844
 access: controlled
 reuse_notes: >-
-  Machine-drafted from the public HTAN Data Portal metadata (data.humantumoratlas.org). HTAN WUSTL visium spatial transcriptomics; cancer_type CCRCC derived from the ICD-O organ + morphology of 12 participant(s) / 12 biospecimen(s). The HTAN data files are largely access-controlled (dbGaP), so this is a pointer: the accession is a resolvable Synapse entity, obtain data via HTAN. Confirm the spatial-only sample count and any subtype before promoting.
-curation_status: machine_draft
+  The Wu clear-cell renal carcinoma study identifies the spatial subset. Restrict to its
+  two Visium biospecimens. The other ten in the atlas group have different paper links.
+  The accession represents HTAN file HTA12_33_1001. The publication manifest links 20 of
+  140 files in this atlas group to 2 biospecimen IDs from 2 of 12 registered participants.
+  Counts cover only the linked subset. Check file-level access with HTAN.
+source_paper: wu-2023-ccrcc
+last_verified: "2026-12-28"
+curation_status: verified

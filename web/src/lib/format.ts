@@ -72,7 +72,7 @@ export const STATUS_DESC: Record<string, string> = {
   human_reviewed:
     "A curator confirmed the accession resolves, the organism is human, and the platform is correct - not yet linked to a publication",
   verified:
-    "Highest trust tier - human-reviewed, with a resolvable accession, a last_verified date, and a linked source publication",
+    "The record links a resolvable accession to a source publication and includes the date of verification.",
 };
 
 export function accessTip(access: string): string {
