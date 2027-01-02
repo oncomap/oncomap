@@ -137,3 +137,78 @@ body { display:flex; flex-direction:column; min-height:100vh; min-height:100dvh 
 body > header, body > main { margin-block:0 }
 body > footer { margin-top:auto }
 body > header, body > footer { flex:none }
+
+/* Scope of the current public analysis, also available after dismissing the dialog. */
+.noticeSummary {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px 12px;
+  font-size:14px;
+}
+.noticeTrigger, .noticeLabel {
+  display:inline-flex;
+  gap:6px;
+  align-items:center;
+  font-size:14px;
+  line-height:1.35;
+  font-weight:600;
+  color:#184edc;
+}
+.noticeTrigger { padding:5px 0 }
+.noticeTrigger:hover { text-decoration:underline; text-underline-offset:3px }
+.noticeTrigger svg, .noticeLabel svg { width:17px; height:17px }
+html:has(#analysisNotice[open]) { overflow:hidden }
+#analysisNotice {
+  padding:0;
+  width:calc(100% - 32px);
+  max-width:480px;
+  max-height:calc(100dvh - 32px);
+  border-radius:20px;
+  overscroll-behavior:contain;
+}
+#analysisNotice::backdrop { background:#06164180; backdrop-filter:blur(4px) }
+.noticeCard { padding:28px 30px 30px }
+.noticeTop, .noticeActions { display:flex; align-items:center; gap:12px }
+.noticeTop { justify-content:space-between }
+.noticeLabel { background:#eef4ff; border-radius:8px; padding:7px 10px }
+.noticeClose {
+  display:grid;
+  place-items:center;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  color:var(--grey);
+  background:#f3f6fb;
+}
+.noticeClose:hover { color:var(--blue); background:#e7eeff }
+#noticeTitle { font-size:28px; line-height:1.2; letter-spacing:-.04em; margin:19px 0 9px }
+#analysisNotice p { font-size:16px; line-height:1.55; margin:0; color:#475976 }
+.noticeExample {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:16px;
+  margin:20px 0 0;
+  border:1px solid #e1e9fb;
+  border-radius:14px;
+  background:#f6f9ff;
+}
+.noticeExample svg { width:76px; height:76px }
+.noticeExample strong { font-size:15px; line-height:1.3 }
+#analysisNotice .noticeExample p { margin:4px 0 0; font-size:14px; line-height:1.45 }
+.noticeActions { justify-content:flex-end; margin-top:25px; flex-wrap:wrap }
+.noticeActions .btn { min-height:44px; padding:10px 17px; font-size:15px }
+@media(max-width:520px) {
+  .noticeCard { padding:20px }
+  #noticeTitle { font-size:25px; margin-top:16px }
+  #analysisNotice p { font-size:15px }
+  .noticeActions { gap:8px; margin-top:20px }
+  .noticeActions .btn { flex:auto; padding:10px; font-size:14px }
+  .noticeExample { align-items:flex-start; padding:13px; gap:12px }
+  .noticeExample svg { width:56px; height:56px; margin-top:3px }
+}
+@media(max-width:360px) {
+  .noticeExample svg { display:none }
+  .noticeActions .btn { width:100% }
+}

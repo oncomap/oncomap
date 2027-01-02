@@ -544,7 +544,9 @@ function statistics(){
 $('main').innerHTML=`<div class=wrap><h1 class=grow>Statistics</h1><button class=btn data-click="exportStats">${icon('download')} Export statistics</button></div>
 <p>Explore measured distributions by study. Simulated examples are labelled separately.</p>
 <div class="wrap statnav">${['Coverage','CPTAC','Protein benchmark','Pan-cancer RNA','Single cell','Spatial proteins','TCGA RNA','Molecular profiles','Relationships'].map(x=>`<button aria-pressed="${mode===x}" data-click="statMode" data-arg="${x}">${x}${['Molecular profiles','Relationships'].includes(x)?' · demo':''}</button>`).join('')}</div>
-${mode==='Coverage'?coverage():mode==='Protein benchmark'?proteinBench():mode==='Pan-cancer RNA'?wideRNA():mode==='Single cell'?cellView():mode==='Spatial proteins'?spatialView():mode==='CPTAC'?pView():mode==='TCGA RNA'?realRNA():molecules()}`}
+${mode==='Coverage'?coverage():mode==='Protein benchmark'?proteinBench():mode==='Pan-cancer RNA'?wideRNA():mode==='Single cell'?cellView():mode==='Spatial proteins'?spatialView():mode==='CPTAC'?pView():mode==='TCGA RNA'?realRNA():molecules()}`
+attachNotice(mode === 'CPTAC' && assay === '341' ? 'DIA specimen coverage' : mode)
+}
 function coverage(){
 let a=data.filter(d=>(!context||context===d.cancer_type_name)&&(!selectedType||d.group.includes(types.indexOf(selectedType)))),n=a.length
 let number=k=>a.filter(x=>x[k]!==''&&x[k]!=null&&Number.isFinite(+x[k])).map(x=>+x[k])
@@ -620,6 +622,7 @@ function reference(){
     <button class=btn data-click="exportMatrix">Export results</button></div>
     <p>Explore how simulated query measurements compare with a reference distribution.</p>
     ${referenceReport(comparison)}`
+  attachNotice('Reference')
 }
 function referenceReport(d){
 let z=d.results[refFeature],ok=z.a.length>=2&&z.b.length>0
@@ -705,6 +708,113 @@ listenForControls('submit', {
 listenForControls('input', {
     featureSearch: input => { pq = input.value; pPage = 0; pRefresh() },
 })
+// Notices live only for this page load. Changing a filter must never interrupt an analysis.
+const seenNotices = new Set()
+const notices = {
+  'Spatial proteins': {
+    label: 'Study preview', summary: 'Keren et al. · Triple-negative breast cancer',
+    description: 'Explore 39 protein markers across 40 tissue images from one study of triple-negative breast cancer. This preview uses a fixed set of measurements.',
+    action: 'Explore markers',
+  },
+  'Single cell': {
+    label: 'Study preview', summary: 'Wu et al. · Breast cancer · GSE176078',
+    description: 'This preview uses 26 samples from one breast cancer study. Switch between subtypes to compare the proportions of nine cell classes captured in those samples.',
+    action: 'Explore cell types',
+  },
+  'Molecular profiles': {
+    label: 'Simulated data', summary: 'Synthetic profiles for exploring the controls',
+    description: 'Change the gene, cancer type or stage to see how the distributions change. The profiles are simulated and cannot support biological conclusions.',
+    action: 'Explore demo',
+  },
+  'Relationships': {
+    label: 'Simulated data', summary: 'Example correlations from synthetic profiles',
+    description: 'Select a pair of features to explore their correlation. The values are simulated, so the relationships you see here do not establish biological associations.',
+    action: 'Explore demo',
+  },
+  'Reference': {
+    label: 'Simulated data', summary: 'Built-in example only',
+    description: 'Compare two simulated groups to see how OncoMap calculates percentiles and flags outliers. The public Atlas uses the built-in example only.',
+    action: 'Explore example',
+  },
+  'DIA specimen coverage': {
+    label: 'Coverage only', summary: 'PDC000341 · Specimen counts',
+    description: 'The study manifest lists 105 cases, including 73 with both tumour and normal tissue. This release includes specimen counts only. Protein abundance values are unavailable for this assay.',
+    action: 'View specimen counts',
+  },
+}
+
+// Show the actual alternative image, with the same scale and cell threshold as the map.
+function egfrPreview() {
+  const column = cellSet.markers.indexOf('EGFR') + 1
+  const tiles = cellSet.regions['2'].map(row => row[column])
+  const values = tiles.filter(Number.isFinite)
+  const low = Math.min(...values), range = Math.max(...values) - low || 1
+  const cells = tiles.map((value,i) => {
+    const fill = Number.isFinite(value) ? 'hsl(225,85%,' + (95-62*(value-low)/range) + '%)' : '#e2e5eb'
+    return '<rect x="' + i%8*10 + '" y="' + Math.floor(i/8)*10 + '" width="9" height="9" rx="1.5" fill="' + fill + '"/>'
+  })
+  return '<svg viewBox="0 0 79 79" role="img" aria-label="EGFR regional medians in image 2">' + cells.join('') + '</svg>'
+}
+
+function attachNotice(key) {
+  if (!Object.hasOwn(notices, key)) return
+  const note = notices[key]
+  const intro = $('main').querySelector(':scope > p')
+  const trigger = document.createElement('button')
+  trigger.type = 'button'
+  trigger.className = 'noticeTrigger'
+  trigger.setAttribute('aria-haspopup', 'dialog')
+  trigger.setAttribute('aria-label', note.label + ' · About ' + key)
+  trigger.innerHTML = icon('info') + esc(note.label)
+  intro.className = 'noticeSummary'
+  intro.replaceChildren(trigger, document.createTextNode(note.summary))
+  trigger.addEventListener('click', openNotice)
+  if (!seenNotices.has(key)) openNotice()
+
+  function openNotice() {
+    const offerImage = key === 'Spatial proteins' && marker === 'EGFR' && field === '1'
+    const dialog = document.createElement('dialog')
+    dialog.id = 'analysisNotice'
+    dialog.setAttribute('aria-labelledby', 'noticeTitle')
+    dialog.setAttribute('aria-describedby', offerImage ? 'noticeText noticeTip' : 'noticeText')
+    dialog.innerHTML = `<div class="noticeCard">
+      <div class="noticeTop">
+        <span class="noticeLabel">${icon('info')}${esc(note.label)}</span>
+        <button type="button" class="noticeClose" aria-label="Close">${icon('close')}</button>
+      </div>
+      <h2 id="noticeTitle" tabindex="-1" autofocus>${esc(key)}</h2>
+      <p id="noticeText">${esc(note.description)}</p>
+      ${offerImage ? `<div class="noticeExample">
+        ${egfrPreview()}
+        <div id="noticeTip"><strong>Try EGFR on image 2</strong>
+        <p>All 64 regions in image 1 have the same median EGFR value. Image 2 shows how it varies across the tissue.</p></div>
+      </div>` : ''}
+      <div class="noticeActions">
+        ${offerImage ? '<button type="button" class="btn noticeKeep">Keep image 1</button>' : ''}
+        <button type="button" class="btn primary">${offerImage ? 'View image 2' : esc(note.action)}</button>
+      </div>
+    </div>`
+    $('main').append(dialog)
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog || event.target.closest('.noticeClose, .noticeKeep')) dialog.close()
+      else if (event.target.closest('.primary')) dialog.close(offerImage ? 'image2' : '')
+    })
+    dialog.addEventListener('close', () => {
+      dialog.remove()
+      if (!trigger.isConnected) return
+      if (dialog.returnValue === 'image2') {
+        field = '2'
+        spatialBin = 0
+        statistics()
+        $('main').querySelector('[data-change="field"]').focus()
+      } else {
+        trigger.focus({preventScroll:true})
+      }
+    }, {once:true})
+    dialog.showModal()
+    seenNotices.add(key)
+  }
+}
 
 legacyLocation()
 render()
