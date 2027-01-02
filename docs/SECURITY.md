@@ -1,8 +1,6 @@
 # OncoMap - Security & Data-Classification Policy
 
-OncoMap is a metadata catalog, not a data host, so its trust boundary is
-narrow - but it is real: source-registry credentials, contributor identity, and
-the hard line against ingesting controlled-access data. This document is the
+The Atlas publishes dataset metadata and aggregate research summaries. Protect source-registry credentials and contributor identity. Keep controlled-access data outside the site. This document is the
 lightweight threat model, the data-classification policy, and the secrets
 procedure.
 
@@ -103,60 +101,15 @@ here rather than silently skipped.
 
 ---
 
-## 7. Web application security (the browsable site)
+## 7. Public Atlas security
 
-The browsable site (`web/`, a Vite/React single-page app, static-exported to
-Netlify/Cloudflare) is a public, read-only view over `site.json` with one
-interactive surface: the `/contact` form. There are no accounts, no session, no
-server, and no database, so server-side classes (injection, broken auth, SSRF)
-do not apply. The realistic surface is client-side: XSS, clickjacking,
-referrer/data leakage, contact-form abuse, and build/test supply chain.
+The production host serves an allowlisted static release from `_site/`. The catalog, public study and trial metadata and derived summary tables are visible to everyone, including through JSON downloads. Source links indicate where to request access. The primary files remain at the source. The two evidence tables use local case labels and omit case-specific GDC query filters. Links to the original public literature and manifests remain visible.
 
-**Already safe (audited).** No `dangerouslySetInnerHTML` / `innerHTML` / `eval`
-anywhere in `web/src` - all output goes through React's escaping JSX; the SVG
-charts render from numeric data only, and `useHead` sets `document.title`/meta
-by property assignment, not markup. Data is same-origin and build-time
-(`site.json` from `build/compile.py`). Outbound links are validated:
-`accessionLink()` (`web/src/lib/format.ts`) only emits known accession-scheme
-URLs or an explicit `https?://`, so no `javascript:`/`data:` link can be produced
-from record data, and every `target="_blank"` carries `rel="noopener
-noreferrer"`. No secrets ship in the bundle (the contact form uses Netlify Forms,
-which needs no client key).
+The browser loads same-origin data using GET without credentials. The release excludes sign-in, saved records, projects, reviews, file inputs, developer access and write endpoints. Contact uses a mail link. Only explicit public routes rewrite to the app. Catalog searches and statistics run locally. Treat shared URLs as public and avoid entering personal information.
 
-**HTTP security headers** (`web/public/_headers`, shipped in the publish root and
-honoured by Netlify and Cloudflare):
+The host enforces a restrictive CSP that excludes inline code, frames, embedded objects and form submissions. The application contains no third-party scripts, cookies or analytics. The build verifies asset and section digests, checks data counts and spatial record identity, and scans for unexpected identifiers and private handlers. Review content changes and source links manually as well. An integrity check cannot decide whether a source is suitable for publication.
 
-- Content-Security-Policy `default-src 'self'; script-src 'self'; style-src
-'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src
-'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src
-'none'`. The production build ships no inline scripts and calls no external
-  endpoints, so `script-src`/`connect-src` stay `'self'`; `style-src
-'unsafe-inline'` is required for React inline styles (an accepted trade-off with
-  no HTML-injection sink to exploit it); `img-src data:` covers the blank favicon
-  and CSS chevrons. Validated against the production build with no CSP violations.
-- Strict-Transport-Security `max-age=31536000; includeSubDomains; preload`;
-  X-Frame-Options `DENY` (+ CSP `frame-ancestors 'none'`); X-Content-Type-Options
-  `nosniff`; Referrer-Policy `strict-origin-when-cross-origin`; Permissions-Policy
-  disabling geolocation/microphone/camera.
-
-**Contact-form anti-abuse** (deliberately captcha-free, to avoid friction for
-researchers/clinicians): a hidden honeypot (`botcheck`, dropped client-side and
-by Netlify), a 30-second client-side submit cooldown against rapid-fire
-re-submits, required-field + email validation before any POST, and Netlify Forms
-spam filtering. Per-IP rate limiting and abuse handling are Netlify's layer (the
-site has no server of its own).
-
-**Dependency posture.** Production runtime is only React 18, React DOM 18 and
-React Router 6 (charts are hand-rolled - no charting library). `npm audit`
-reports a dev-only advisory (esbuild `<=0.24.2`, GHSA-67mh-4wv8-2f99, moderate)
-reachable through Vite/Vitest; `npm ls --omit=dev` confirms none of these appear
-in the production dependency tree, so the deployed static site has no exposure.
-The advisory concerns the local dev server; the only fix is a breaking Vite major
-upgrade, deferred until a non-breaking path exists.
-
-**Testing.** The landing page and pure helpers are covered by a Vitest + Testing
-Library suite (`web/src/**/*.test.ts(x)`), run in CI (the `web-tests` job in
-`.github/workflows/validate.yml`).
+The earlier `web/` client remains covered by its original tests and is excluded from deployment. See [the release procedure](DEPLOY.md) for preview verification and recovery.
 
 ## Reviewing CI actions
 
@@ -182,6 +135,6 @@ The weekly sweep uses the same three actions as the validation job.
 
 Report suspected security issues privately by email to <security@oncomap.org>,
 via a GitHub security advisory on <https://github.com/oncomap/oncomap>
-(Security -> Report a vulnerability), or through the contact form at
+(Security -> Report a vulnerability), or via the contact address on
 <https://www.oncomap.org/contact>. Please do not open a public issue for a
 security report.
