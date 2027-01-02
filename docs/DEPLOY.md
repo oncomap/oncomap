@@ -9,6 +9,12 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory _site
 
 Visit [the local Atlas](http://127.0.0.1:8765/). The simple server serves files only. Use the Netlify preview to test the response headers and old deep links. The only publish directory is `_site`. It contains the shell, CSS, two browser scripts, public JSON, manifest and host rules. Only the listed routes rewrite to the app. Other paths such as API requests return 404.
 
+## Public links
+
+Use `/explore`, `/statistics`, `/reference`, `/about`, `/contact`, `/assays` and `/cohorts` for direct links. Each analysis has a path, including `/statistics/spatial-proteins` and `/statistics/protein-benchmark`. The selected CPTAC study can be linked with `/statistics/cptac?study=PDC000341`. Links identify the panel. Other chart controls can change without changing the URL.
+
+Existing bookmarks such as `/#Statistics` and `/#Explore?source=cBioPortal` are converted in the browser with a history replacement. The host must send the same shell on refresh for each path listed in `atlas/_redirects`. Keep the route inventory in the assembler in sync. Preserve the explicit allowlist so private paths and missing data files still return 404.
+
 ## Checking a new release
 
 1. Check that the new snapshot includes only reviewed public assets and aggregate statistics. The 26 JSON sections are gzip streams stored in numbered chunks of up to 480 KiB. Their manifest hashes cover the original expanded bytes. Refresh the entire chunk directory together and review any change to the assembler pins.

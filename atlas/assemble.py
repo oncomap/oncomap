@@ -17,6 +17,13 @@ PHOSPHO = {'121','149','232','271'}
 SECTIONS = PROTEIN | PHOSPHO | set(
     'catalog-records cohorts assaylinks studies values single markers sp info regions matched unmatched histograms assays'.split())
 ASSETS = {'atlas.css','atlas.js','routes.js','index.html'}
+ROUTES = {
+    '/catalog', '/dataset/:id', '/about', '/contact', '/stats', '/statistics',
+    '/explore', '/reference', '/cohorts', '/assays', '/statistics/cptac',
+    '/statistics/protein-benchmark', '/statistics/pan-cancer-rna', '/statistics/single-cell',
+    '/statistics/spatial-proteins', '/statistics/tcga-rna', '/statistics/molecular-profiles',
+    '/statistics/relationships',
+}
 COUNTS = {'catalog':12916,'rna':648449,'protein':84707,'phosphosite':135080}
 CATALOG_SHA = '60039b7accef3a8874db7fb5dd81d91331e8dc0f31ed833eda93018b755dc2a5'
 RELEASE = '09f7e5b23117d297736bb6da9319d7100d882cbf49389ccbfbf1cf16c69612e4'
@@ -58,6 +65,15 @@ def assemble(folder, compare=None):
         require(not FORBIDDEN.search(asset), f'Unexpected capability in {name}')
         (folder / name).write_bytes(asset)
     script = (folder / 'atlas.js').read_bytes()
+    # Only declared public paths may serve the app shell on a direct request.
+    rules = [line.split() for line in (BASE / '_redirects').read_text().splitlines() if line.strip()]
+    require(sorted(rules) == sorted([[path,'/index.html','200'] for path in ROUTES]),
+            'Missing public route or unexpected rewrite')
+    for path in ROUTES - {'/catalog','/dataset/:id','/stats'}:
+        require(("'" + path + "'").encode() in script, 'Missing browser path '+path)
+    for name in ('index.html','atlas.js','routes.js'):
+        require(not re.search(rb"""href\s*[:=]\s*['"]#[A-Za-z]""",(folder / name).read_bytes()),
+                'Found a fragment link in '+name)
     compatibility = checked(gzip.decompress((BASE / 'site.json.gz').read_bytes()), CATALOG_SHA, 'site.json')
     if compare:
         require(compatibility == compare.read_bytes(), 'Re-export the Atlas with the latest spatial records')

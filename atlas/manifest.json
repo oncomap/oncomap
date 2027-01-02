@@ -1,9 +1,9 @@
 {
   "assets": {
-    "atlas.css": "be65c6e7ff0a1096ba4e2b680296aec210fdaee7648056677210e266ac78653f",
-    "atlas.js": "b351f8349a369c53f3b04651a84233e42a72896824a940e981266cc2aaf8153e",
+    "atlas.css": "012bebcf11664ff908a0e9e2bf2645199d8604b9948abc06824e1b95f3d7c0a9",
+    "atlas.js": "3873b7bf6c7021a98d555f396e14f572555c4888f6359828e3e17fe469db9273",
     "index.html": "e6232bdec9342d2983831fab424e488cfd7591804d4d42858274840ffb74200e",
-    "routes.js": "9ee7ad4160e3b47727f0faa7cf85a5eeda84ed18a604af97c189c869c97f1356"
+    "routes.js": "21098fa8a53fd0359b17c01a1ae0b999cb7b5af78bbba45b69d011ea014f6af6"
   },
   "counts": {
     "catalog": 12916,

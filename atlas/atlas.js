@@ -69,30 +69,131 @@ async function openAtlas() {
     }
     return links.join(' ')
   }
-  function legacyLocation() {
-    const path = location.pathname.replace(/\/+$/, '')
-    if (!path || path === '/index.html') return
-    const params = new URLSearchParams(location.search)
-    let target = {'/stats':'Statistics','/statistics':'Statistics','/reference':'Reference',
-      '/explore':'Explore','/about':'About','/contact':'Contact'}[path]
-    if (path === '/catalog') {
-      const filters = new URLSearchParams({source:'OncoMap'})
-      const spatial = data.filter(d=>d.source==='OncoMap')
-      for (const [param, field, key] of [['status','curation_status','status'],['cancer','cancer_type','cancer_type_name'],['access','access','access']]) {
-        if (!params.get(param)) continue
-        const match = spatial.find(d=>String(d[field]||'').toLowerCase() === params.get(param).replaceAll('_',' ').toLowerCase() ||
-          String(d[key]||'').toLowerCase() === params.get(param).replaceAll('_',' ').toLowerCase())
-        if (match) filters.set(key, match[key])
-      }
-      if (params.has('q')) filters.set('q',params.get('q'))
-      target = 'Explore?' + filters
-    }
-    if (path.startsWith('/dataset/')) {
-      const record = data.find(d=>encodeURIComponent(d.id)===path.slice(9))
-      target = record ? 'Explore?'+new URLSearchParams({record:record.id,source:record.source}) : 'Explore'
-    }
-    if (target) history.replaceState(null,'','/#'+target)
+// The offline HTML keeps its fragment router. Public URLs use same-origin paths.
+const pages = {
+  Atlas:'/', Explore:'/explore', Statistics:'/statistics', Reference:'/reference',
+  About:'/about', Contact:'/contact', Cohorts:'/cohorts', Assays:'/assays'
+}
+const panels = {
+  Coverage:'/statistics',
+  CPTAC:'/statistics/cptac',
+  'Protein benchmark':'/statistics/protein-benchmark',
+  'Pan-cancer RNA':'/statistics/pan-cancer-rna',
+  'Single cell':'/statistics/single-cell',
+  'Spatial proteins':'/statistics/spatial-proteins',
+  'TCGA RNA':'/statistics/tcga-rna',
+  'Molecular profiles':'/statistics/molecular-profiles',
+  Relationships:'/statistics/relationships'
+}
+const pageFor = new Map(Object.entries(pages).map(([key,path]) => [path,key]))
+const panelFor = new Map(Object.entries(panels).map(([key,path]) => [path,key]))
+const legacyFilters = {
+  Explore:['q','type','source','access','cancer_type_name','status','method','record'],
+  Cohorts:['project','review','manifests','record'],
+  Assays:['mode','method','q','p']
+}
+
+function withQuery(path, params) {
+  const query = new URLSearchParams(params)
+  for (const [key,value] of [...query]) if (!value) query.delete(key)
+  return path + (query.size ? '?' + query : '')
+}
+function navigate(path) {
+  if (path !== location.pathname + location.search) history.pushState(null,'',path)
+  render()
+}
+function go(name,filters={}) {
+  if (Object.hasOwn(pages,name)) navigate(withQuery(pages[name],filters))
+}
+function panelPath(name) {
+  if (name === 'CPTAC' && assay !== '270') return panels.CPTAC + '?study=PDC000' + assay
+  return panels[name]
+}
+function openModule(name) {
+  if (Object.hasOwn(panels,name)) navigate(panelPath(name))
+}
+function pageLink(name) {
+  const active = view === name ? ' class="active" aria-current="page"' : ''
+  return '<a href="'+pages[name]+'" data-arg="'+name+'"'+active+'>'+name+'</a>'
+}
+function panelLinks() {
+  return Object.keys(panels).map(name => {
+    const active = mode === name ? ' aria-current="page"' : ''
+    const demo = ['Molecular profiles','Relationships'].includes(name) ? ' · demo' : ''
+    return '<a class="panelLink" href="'+panelPath(name)+'" data-panel="'+name+'"'+active+'>'+name+demo+'</a>'
+  }).join('')
+}
+
+function catalogQuery(params) {
+  const query = new URLSearchParams({source:'OncoMap'})
+  for (const [param,field,key] of [['status','curation_status','status'],['cancer','cancer_type','cancer_type_name'],['access','access','access']]) {
+    const value = params.get(param)?.toLowerCase()
+    if (!value) continue
+    const match = spatialRecords.find(d => String(d[field]||'').toLowerCase() === value ||
+      String(d[key]||'').toLowerCase() === value.replaceAll('_',' '))
+    if (match) query.set(key,match[key])
   }
+  if (params.has('q')) query.set('q',params.get('q'))
+  return query
+}
+
+// Only recognised public filters may move from a legacy fragment into a query.
+function currentRoute() {
+  let path = location.pathname.replace(/\/+$/,'') || '/'
+  let query = new URLSearchParams(location.search)
+  if (location.hash) {
+    const fragment = location.hash.slice(1)
+    const name = fragment.split('?',1)[0]
+    const old = new URLSearchParams(fragment.slice(name.length+1))
+    path = Object.hasOwn(pages,name) ? pages[name] : '/'
+    query = new URLSearchParams()
+    for (const key of Object.hasOwn(legacyFilters,name) ? legacyFilters[name] : []) {
+      if (old.has(key)) query.set(key,old.get(key))
+    }
+  }
+  if (path === '/index.html') path = '/'
+  if (path === '/stats') path = pages.Statistics
+  if (path === '/catalog') {
+    path = pages.Explore
+    query = catalogQuery(query)
+  }
+  let record
+  if (path.startsWith('/dataset/')) {
+    record = data.find(d => encodeURIComponent(d.id) === path.slice(9))
+    if (!record) path = pages.Explore
+  }
+  const panel = panelFor.get(path)
+  const name = record ? 'Explore' : panel ? 'Statistics' : pageFor.get(path)
+  const canonical = name ? withQuery(path,query) : '/'
+  if (location.pathname + location.search + location.hash !== canonical) {
+    history.replaceState(null,'',canonical)
+  }
+  if (record) query = new URLSearchParams({source:record.source,record:record.id})
+  if (panel === 'CPTAC') {
+    const code = pOrder.find(code => query.get('study') === 'PDC000'+code) || '270'
+    if (assay !== code) {
+      assay = code
+      pPage = pMin = 0
+      pq = selection = 'EGFR'
+    }
+  }
+  document.title = (panel && panel !== 'Coverage' ? panel : name === 'Atlas' ? 'The open oncology data atlas' : name || 'Atlas') + ' · OncoMap'
+  return {name:name || 'Atlas',panel,query}
+}
+
+function watchNavigation() {
+  // Keep standard open-in-new-tab, download, and external link behaviour.
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
+    const link = event.target.closest('a[href]')
+    if (!link || link.target || link.hasAttribute('download') || link.origin !== location.origin) return
+    if (!pageFor.has(link.pathname) && !panelFor.has(link.pathname)) return
+    event.preventDefault()
+    navigate(link.pathname + link.search)
+  })
+  window.addEventListener('popstate',render)
+  window.addEventListener('hashchange',() => { if (location.hash) render() })
+}
 const logo = document.getElementById('brand-logo').innerHTML;
 const $=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const paths={info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-10v.4',normal:'M3 4h18v6H3zM3 14h18v6H3z',compact:'M3 4h18M3 9h18M3 14h18M3 19h18',search:'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6',save:'M5 3h14v18l-7-5-7 5z',close:'M5 5l14 14M19 5 5 19',down:'M6 9l6 6 6-6',download:'M12 3v12m-5-5 5 5 5-5M3 15v6h18v-6',open:'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0',person:'M16 7a4 4 0 1 0-8 0 4 4 0 1 0 8 0M4 21v-2a8 6 0 0 1 16 0v2',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'}
@@ -126,22 +227,21 @@ function toast(t){$('toast').textContent=t;clearTimeout(timer);timer=setTimeout(
 function show(title,content){let m=$('modal');m.innerHTML='<div class=row><strong>'+title+'</strong><button aria-label="Close" class=push data-click="closeBox">'+icon('close')+'</button></div>'+content;if(!m.open)m.showModal();m.scrollTop=0}
 function closeBox(){const box=$('modal');if(box.open && box.close)box.close();else box.removeAttribute('open');box.replaceChildren()}
 const link=(url,name)=>'<a class="btn primary" href="'+esc(url)+'" target="_blank" rel="noopener">'+name+'</a>'
-function go(name,q={}){
-closeBox();let hash='#'+name+(Object.values(q).some(Boolean)?'?'+new URLSearchParams(q):'')
-if(location.hash===hash)render();else location.hash=hash}
 function search(e){e.preventDefault();go('Explore',{...(view==='Explore'?f:{}),q:e.target.elements.term.value.trim()})}
 const logoBtn='<button class=logo aria-label="OncoMap home" data-click="navigate" data-arg="Atlas">'+logo+'</button>'
 function topbar(){
-$('header').innerHTML=logoBtn+'<nav>'+['Atlas','Explore','Statistics','Reference','About'].map(n=>`<button class="${view===n?'active':''}" data-click="navigate" data-arg="${n}">${n}</button>`).join('')+`</nav><button class="link push" data-click="navigate" data-arg="Contact">Contact</button>`
-$('foot').innerHTML=logoBtn+`<span class=muted>${verifiedRecords.length} of ${spatialCount} datasets verified · Latest verification ${esc(latestVerification)} · ${externalCount} external links</span><button class=push data-click="navigate" data-arg="About">Data sources</button><a href="#Contact">Contact</a>`}
+$('header').innerHTML=logoBtn+'<nav>'+['Atlas','Explore','Statistics','Reference','About'].map(pageLink).join('')+
+  '</nav><a class="link push" href="/contact" data-arg="Contact">Contact</a>'
+$('foot').innerHTML=logoBtn+`<span class=muted>${verifiedRecords.length} of ${spatialCount} datasets verified · Latest verification ${esc(latestVerification)} · ${externalCount} external links</span><button class=push data-click="navigate" data-arg="About">Data sources</button><a href="/contact">Contact</a>`}
 let compact=false
 function setDensity(i){compact=!!i;rows()}
 window.addEventListener('keydown',e=>{if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey||$('modal').open||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;let input=document.querySelector('.search input');if(input){e.preventDefault();input.focus()}})
 function render(){
 
 cycle++
-let [n,q]=location.hash.slice(1).split('?')
-view=['Assays','Cohorts','Statistics','Reference','Explore','About','Contact'].includes(n)?n:'Atlas'
+const {name,panel,query:q} = currentRoute()
+view = name
+if (panel) mode = panel
 if(!['Atlas','Explore','About'].includes(view)) AtlasRoutes.unmount()
 f=Object.fromEntries(new URLSearchParams(q));page=0;sort='Featured first';$('main').className=view==='Atlas'?'home':'';topbar();closeBox();scrollTo(0,0)
 if(view==='Assays')return assayCuration();
@@ -152,7 +252,15 @@ if(view==='Atlas'){results=data.slice(0,5);return rows()}
 if(view==='Explore'){
     refresh()
     const index = f.record ? results.findIndex(d => d.id === f.record) : -1
-    if(index>=0) detail(index)
+    if(index>=0) {
+        const detailURL = location.href
+        detail(index)
+        $('modal').addEventListener('close', () => {
+            if (detailURL !== location.href) return
+            delete f.record
+            history.replaceState(null,'',withQuery(pages.Explore,f))
+        }, {once:true})
+    }
     return
 }
 if(view==='About') return about()
@@ -160,7 +268,6 @@ $('main').innerHTML=`<h1>Contact</h1><section class="panel pad"><h2>Get in touch
 <p>For dataset corrections, missing studies or research enquiries, email <a class="link" href="mailto:contact@oncomap.org">contact@oncomap.org</a>.</p>
 <p>For a correction, include the accession and a link to the source or publication. Please leave out personal and patient information.</p></section>`
 }
-window.addEventListener('hashchange',()=>{if(document.readyState!=='loading')render()})
 
 const filters={type:'Data type',cancer_type_name:'Cancer type',source:'Source',access:'Access',status:'Curation',method:'Method'}
 const values=k=>k==='type'?types:[...new Set(data.map(d=>d[k]))].sort()
@@ -188,7 +295,7 @@ function rows(){
             else go('Explore',{...f,[key]:value})
         }}
     if(view==='Atlas')return AtlasRoutes.mountAtlas($('main'),{...props,search,banner:$('banner'),wave,counts:typeCounts,colors})
-    AtlasRoutes.mountExplore($('main'),location.hash,{...props,
+    AtlasRoutes.mountExplore($('main'),location.pathname+location.search,{...props,
         search:{...search,onQuery(term){f.q=term;page=0;refresh()}},
         filters:filterOptions.map(option=>({...option,value:f[option.key]||''}))})
 }
@@ -227,8 +334,8 @@ function assayCuration() {
   })
   $('main').innerHTML = '<h1>Assay cohorts</h1><p>Each dataset links to its source study. Participant overlap is shown where PDC case and aliquot manifests were compared.</p>'+
     '<p><a class="link" target="_blank" rel="noopener" href="'+esc(assayData.portal_source)+'">Frozen cBioPortal metadata ↗</a></p>'+
-    '<div class="wrap statnav"><a class="btn" href="#Assays">Release assays</a><a class="btn" href="#Assays?mode=all">All datasets ('+all.length+')</a>'+
-    '<a class="btn" href="#Assays?mode=cptac">CPTAC accession review</a><a class="btn" href="#Assays?mode=review">Needs review ('+assayData.summary.review+')</a></div>'+
+    '<div class="wrap statnav"><a class="btn" href="/assays">Release assays</a><a class="btn" href="/assays?mode=all">All datasets ('+all.length+')</a>'+
+    '<a class="btn" href="/assays?mode=cptac">CPTAC accession review</a><a class="btn" href="/assays?mode=review">Needs review ('+assayData.summary.review+')</a></div>'+
     '<form id="assay-filter" class="wrap stfilters"><label>Search cohorts or datasets<input type="search" name="term" value="'+esc(f.q)+'"></label>'+
     '<label>Assay method<select name="method"><option value="">All methods</option>'+options+'</select></label><button class="btn">Apply</button></form>'+
     '<section class="panel pad stack"><h2>'+({review:'Needs review',all:'All datasets',release:'Release assays',cptac:'CPTAC accession review'}[mode] || 'Datasets')+
@@ -308,7 +415,7 @@ const cohortReview = cohortData.records.filter(row => row.status === 'review')
 const manifestRows = cohortData.records.filter(row => row.manifest_review)
 
 function projectLink(project) {
-  return `<a class="link" href="#Cohorts?project=${encodeURIComponent(project)}">${esc(project)}</a>`
+  return `<a class="link" href="/cohorts?project=${encodeURIComponent(project)}">${esc(project)}</a>`
 }
 
 function cohortDetail(record) {
@@ -317,11 +424,11 @@ function cohortDetail(record) {
   if (row.manifest_review) {
     const label = row.status === 'review' ? 'TCGA contributions · open question' : 'TCGA project evidence'
     return `<h3>${label}</h3><p>${esc(row.reason)}</p>
-      <a class="link" href="#Cohorts?manifests=1&amp;record=${encodeURIComponent(row.record_id)}">See manifest evidence</a>`
+      <a class="link" href="/cohorts?manifests=1&amp;record=${encodeURIComponent(row.record_id)}">See manifest evidence</a>`
   }
   if (row.status === 'review') {
     return `<h3>TCGA parent project · needs review</h3><p>${esc(row.reason)}</p>
-      <a class="link" href="#Cohorts?review=1&amp;record=${encodeURIComponent(row.record_id)}">See review evidence</a>`
+      <a class="link" href="/cohorts?review=1&amp;record=${encodeURIComponent(row.record_id)}">See review evidence</a>`
   }
   return `<h3>TCGA parent project</h3><p>${projectLink(row.parent_project)} · ${esc(row.reason)}</p>`
 }
@@ -373,16 +480,16 @@ function cohorts() {
   }).join('')
   const panel = review || manifests
     ? `<div class="wrap"><h2 class="grow">${manifests ? 'Manifest decisions' : 'Needs review'} (${queue.length})</h2>
-        ${f.record ? '<a class="link" href="#Cohorts?manifests=1">All manifest decisions</a>' : ''}
+        ${f.record ? '<a class="link" href="/cohorts?manifests=1">All manifest decisions</a>' : ''}
         <button class="btn" data-click="cohortExport" data-arg="${manifests ? 'manifests' : 'review'}">Export ${manifests ? 'decisions' : 'full queue'}</button></div>
         ${queue.map(cohortEvidence).join('') || '<p>No matching review items.</p>'}`
     : `<div class="wrap stfilters"><label>Parent project<select data-change="project">${choices}</select></label></div>
         <h2>${esc(project || 'TCGA')} · ${members.length} source records</h2>
         ${members.map(cohortEvidence).join('') || '<p>No linked records for this project.</p>'}`
   $('main').innerHTML = `<h1>TCGA cohorts</h1><p>Explore GDC projects, IDC collections and cBioPortal study releases. A project link identifies shared study lineage. Participant overlap and assay compatibility remain unverified.</p>
-    <div class="wrap statnav"><a class="btn" href="#Assays">Assay cohorts</a><a class="btn" href="#Cohorts">Linked projects (${cohortProjects.length})</a>
-    <a class="btn" href="#Cohorts?manifests=1">Manifest decisions (${manifestRows.length})</a>
-    <a class="btn" href="#Cohorts?review=1">Open questions (${cohortReview.length})</a></div>
+    <div class="wrap statnav"><a class="btn" href="/assays">Assay cohorts</a><a class="btn" href="/cohorts">Linked projects (${cohortProjects.length})</a>
+    <a class="btn" href="/cohorts?manifests=1">Manifest decisions (${manifestRows.length})</a>
+    <a class="btn" href="/cohorts?review=1">Open questions (${cohortReview.length})</a></div>
     <section class="panel pad stack">${panel}</section>`
 }
 
@@ -474,7 +581,6 @@ const labelsP={120:'Breast',121:'Breast',153:'Lung adenocarcinoma',149:'Lung ade
 const isSite=k=>['121','149','232','271'].includes(k)
 const pOrder=['270','271','120','121','153','149','234','232','125','127','204','221','341']
 const pLabel=k=>labelsP[k]+' · '+(k==='341'?'DIA coverage':aud[k].experiment_type+(isSite(k)?' phosphosites':' proteome'))
-function openModule(k){mode=k;go('Statistics')}
 function chooseLookup(v){lookup=v.trim().toUpperCase();statistics()}
 const fmt=v=>Number.isFinite(v)?v.toFixed(2):'—'
 function searchHeader(title,keys){
@@ -513,7 +619,7 @@ let assay='270',selectedP='EGFR',pq='EGFR',pPage=0,pList=[],pMin=0
 function switchP(s,q='EGFR'){
  assay=s;pPage=0;pMin=0;pq=q
  selection=q
- mode='CPTAC';go('Statistics')
+ openModule('CPTAC')
 }
 function selectProtein(s,q){
  if(s!=='341'){selectedP=Object.keys(prot[s]).filter(k=>k===q||prot[s][k][0]===q).sort((a,b)=>prot[s][b][9]-prot[s][a][9])[0];if(!selectedP){selectedP=Object.keys(prot[s]).find(k=>prot[s][k][1]>=10);pq=''}}
@@ -543,7 +649,7 @@ function statistics(){
  if (!prepareAnalysis()) return
 $('main').innerHTML=`<div class=wrap><h1 class=grow>Statistics</h1><button class=btn data-click="exportStats">${icon('download')} Export statistics</button></div>
 <p>Explore measured distributions by study. Simulated examples are labelled separately.</p>
-<div class="wrap statnav">${['Coverage','CPTAC','Protein benchmark','Pan-cancer RNA','Single cell','Spatial proteins','TCGA RNA','Molecular profiles','Relationships'].map(x=>`<button aria-pressed="${mode===x}" data-click="statMode" data-arg="${x}">${x}${['Molecular profiles','Relationships'].includes(x)?' · demo':''}</button>`).join('')}</div>
+<div class="wrap statnav">${panelLinks()}</div>
 ${mode==='Coverage'?coverage():mode==='Protein benchmark'?proteinBench():mode==='Pan-cancer RNA'?wideRNA():mode==='Single cell'?cellView():mode==='Spatial proteins'?spatialView():mode==='CPTAC'?pView():mode==='TCGA RNA'?realRNA():molecules()}`
 attachNotice(mode === 'CPTAC' && assay === '341' ? 'DIA specimen coverage' : mode)
 }
@@ -672,7 +778,6 @@ listenForControls('click', {
     proteinFeature: (_, value) => { selectedP = pList[value]; statistics(); $('pHead').scrollIntoView({block:'center'}) },
     resetFeatures: () => { pq = ''; pPage = 0; pMin = 0; statistics() },
     exportStats: () => statsFile('OncoMap-'+mode+'.json', report),
-    statMode: (_, value) => { mode = value; statistics() },
     resetCoverage: () => { context = selectedType = ''; statistics() },
     browseCoverage: () => go('Explore', {cancer_type_name:context, type:selectedType}),
     demoReference: () => { loadDemo(); go('Reference') },
@@ -816,7 +921,7 @@ function attachNotice(key) {
   }
 }
 
-legacyLocation()
+watchNavigation()
 render()
 }
 openAtlas().catch(() => {
