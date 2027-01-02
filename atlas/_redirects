@@ -1,0 +1,8 @@
+/catalog     /index.html   200
+/dataset/:id /index.html   200
+/about       /index.html   200
+/contact     /index.html   200
+/stats       /index.html   200
+/statistics  /index.html   200
+/explore     /index.html   200
+/reference   /index.html   200

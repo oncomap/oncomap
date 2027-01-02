@@ -6,11 +6,9 @@
 [![Data: CC BY 4.0](https://img.shields.io/badge/Data-CC--BY--4.0-blue.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Code: MIT](https://img.shields.io/badge/Code-MIT-green.svg)](LICENSE)
 
-OncoMap is the navigation layer _above_ the atlases - a versioned, ontology-linked knowledge graph connecting **datasets ↔ methods ↔ papers ↔ research groups**, so a researcher can answer in seconds: _"What public data exists for my cancer type, on my platform, and can I actually reuse it?"_
+[Explore the public Atlas](https://www.oncomap.org/) to search 12,916 oncology records and compare measured RNA, protein and phosphosite summaries. The spatial catalog includes 247 datasets, 200 of them verified. The other 12,669 entries index external studies, projects and trials. External entries carry no OncoMap verification grade.
 
-Scope: **spatial omics of the tumor microenvironment (TME)** - spatial transcriptomics (the Phase 1 beachhead) and spatial proteomics (Phase 4, now active). Extends to single-cell and proteogenomics later without a schema rewrite.
-
-This is a **data/schema-first project**, not a UI project. The load-bearing artifact is the schema + curated records; the browsable view is a thin layer over compiled tables, and a real app is deferred until coverage justifies it.
+The catalog links datasets, methods, papers and groups. Its editable spatial metadata and compiled tables remain available separately. Aggregate measurements and source links retain their original attribution and terms. Check each provider's access and reuse conditions.
 
 ## Documentation
 
@@ -33,7 +31,8 @@ oncomap/
 ├── vocab/       # frozen mappings to OncoTree, UBERON, NCIt, EFO (structure only)
 ├── build/       # validate.py (gate) + compile.py (graph/tables/site) + check_accessions.py
 ├── extract/     # draft_from_geo.py: proposes drafts to proposals/, never commits
-├── site/        # static browsable view over site.json (hosted at www.oncomap.org)
+├── atlas/       # public Atlas release, checksums and static site assembler
+├── site/        # earlier spatial metadata viewer
 ├── docs/        # specification & build plan
 └── README.md
 ```
@@ -96,16 +95,14 @@ Compiler outputs (`build/dist/`, git-ignored - regenerated, not source):
 
 ### Browsable view
 
-`site/` is a dependency-free, client-side view (no backend) over `site.json`:
-search and filter by cancer type x platform x access, with GEO/DOI accession
-links. It is hosted free from this repo (Netlify or Cloudflare Pages) at
-`oncomap.org`, rebuilt on every push to `main` via `scripts/build_site.sh`. See
-[`docs/DEPLOY.md`](docs/DEPLOY.md).
+Run the current public site locally with Python 3.10 or later.
 
 ```bash
-uv run python build/compile.py         # produce build/dist/site.json
-python3 -m http.server 8765            # then open http://localhost:8765/site/
+bash scripts/build_site.sh
+python3 -m http.server 8765 --bind 127.0.0.1 --directory _site
 ```
+
+Open [the Atlas](http://127.0.0.1:8765/). See [deployment and verification](docs/DEPLOY.md) for the Netlify preview and release process.
 
 ## Contributing
 
@@ -136,11 +133,6 @@ The catalog includes 173 spatial transcriptomics records and 74 spatial
 proteomics records. A single study can contribute multiple assays or
 sections. Check the source publication, access terms and reuse notes before
 combining records or counting independent patients.
-
-Work
-still gated on external accounts: minting the Zenodo v0.1 DOI
-([`docs/RELEASE.md`](docs/RELEASE.md)) and connecting the host for
-www.oncomap.org ([`docs/DEPLOY.md`](docs/DEPLOY.md)).
 
 ## Cite
 

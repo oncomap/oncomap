@@ -35,6 +35,9 @@ jobs:
         # skipped here (the build extra isn't installed); CSV/JSON are produced.
         run: uv run --locked python build/compile.py
 
+      - name: Verify Atlas data, bundle hashes and exact spatial catalog
+        run: bash scripts/build_site.sh --compare build/dist/site.json
+
       - name: Catalog health (offline SLIs)
         # Coverage/trust SLIs on every push; --warn-only so a health dip never
         # blocks a PR (the gating link-rot alert lives in the freshness sweep).
