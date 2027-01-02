@@ -576,7 +576,7 @@ for(const k of ['single','markers','sp','info','regions','matched','unmatched'])
 lazy(atlasRNA,'studies','studies')
 lazy(atlasRNA,'values','values')
 
-let lookup='EGFR',subgroup='All',phenotype='All cells',marker='EGFR',field='1',spatialBin=0
+let lookup='EGFR',subgroup='All',phenotype='All cells',marker='EGFR',field='2',spatialBin=0
 const labelsP={120:'Breast',121:'Breast',153:'Lung adenocarcinoma',149:'Lung adenocarcinoma',234:'Lung squamous',232:'Lung squamous',125:'Endometrial',127:'Clear cell renal',204:'Glioblastoma',221:'Head and neck',270:'Pancreatic',271:'Pancreatic',341:'Pancreatic'}
 const isSite=k=>['121','149','232','271'].includes(k)
 const pOrder=['270','271','120','121','153','149','234','232','125','127','204','221','341']
@@ -818,8 +818,8 @@ const seenNotices = new Set()
 const notices = {
   'Spatial proteins': {
     label: 'Study preview', summary: 'Keren et al. · Triple-negative breast cancer',
-    description: 'Explore 39 protein markers across 40 tissue images from one study of triple-negative breast cancer. This preview uses a fixed set of measurements.',
-    action: 'Explore markers',
+    description: 'This preview covers 39 protein markers in 40 tissue images from one study of triple-negative breast cancer. The findings may not apply to other tumours.',
+    action: 'Explore heatmap',
   },
   'Single cell': {
     label: 'Study preview', summary: 'Wu et al. · Breast cancer · GSE176078',
@@ -848,17 +848,15 @@ const notices = {
   },
 }
 
-// Show the actual alternative image, with the same scale and cell threshold as the map.
-function egfrPreview() {
-  const column = cellSet.markers.indexOf('EGFR') + 1
-  const tiles = cellSet.regions['2'].map(row => row[column])
-  const values = tiles.filter(Number.isFinite)
-  const low = Math.min(...values), range = Math.max(...values) - low || 1
-  const cells = tiles.map((value,i) => {
-    const fill = Number.isFinite(value) ? 'hsl(225,85%,' + (95-62*(value-low)/range) + '%)' : '#e2e5eb'
-    return '<rect x="' + i%8*10 + '" y="' + Math.floor(i/8)*10 + '" width="9" height="9" rx="1.5" fill="' + fill + '"/>'
-  })
-  return '<svg viewBox="0 0 79 79" role="img" aria-label="EGFR regional medians in image 2">' + cells.join('') + '</svg>'
+// Reuse the displayed colours, including regions below the cell threshold.
+function spatialPreview(heat) {
+  const cells = Array.from(heat.querySelectorAll('rect'), (tile, i) =>
+    `<rect x="${i%8*10}" y="${Math.floor(i/8)*10}" width="9" height="9" rx="1.5" fill="${esc(tile.getAttribute('fill'))}"/>`)
+  return `<div class="noticeExample">
+    <svg viewBox="0 0 79 79" role="img" aria-label="${esc(marker)} regional medians in image ${esc(field)}">${cells.join('')}</svg>
+    <div id="noticeTip"><strong>${esc(marker)} · image ${esc(field)}</strong>
+    <p>Tiles show regional medians. Grey means fewer than 10 cells. Each image has its own colour scale, so compare shades only within one image.</p></div>
+  </div>`
 }
 
 function attachNotice(key) {
@@ -877,11 +875,11 @@ function attachNotice(key) {
   if (!seenNotices.has(key)) openNotice()
 
   function openNotice() {
-    const offerImage = key === 'Spatial proteins' && marker === 'EGFR' && field === '1'
+    const heat = key === 'Spatial proteins' && $('main').querySelector('.heat')
     const dialog = document.createElement('dialog')
     dialog.id = 'analysisNotice'
     dialog.setAttribute('aria-labelledby', 'noticeTitle')
-    dialog.setAttribute('aria-describedby', offerImage ? 'noticeText noticeTip' : 'noticeText')
+    dialog.setAttribute('aria-describedby', heat ? 'noticeText noticeTip' : 'noticeText')
     dialog.innerHTML = `<div class="noticeCard">
       <div class="noticeTop">
         <span class="noticeLabel">${icon('info')}${esc(note.label)}</span>
@@ -889,29 +887,23 @@ function attachNotice(key) {
       </div>
       <h2 id="noticeTitle" tabindex="-1" autofocus>${esc(key)}</h2>
       <p id="noticeText">${esc(note.description)}</p>
-      ${offerImage ? `<div class="noticeExample">
-        ${egfrPreview()}
-        <div id="noticeTip"><strong>Try EGFR on image 2</strong>
-        <p>All 64 regions in image 1 have the same median EGFR value. Image 2 shows how it varies across the tissue.</p></div>
-      </div>` : ''}
+      ${heat ? spatialPreview(heat) : ''}
       <div class="noticeActions">
-        ${offerImage ? '<button type="button" class="btn noticeKeep">Keep image 1</button>' : ''}
-        <button type="button" class="btn primary">${offerImage ? 'View image 2' : esc(note.action)}</button>
+        <button type="button" class="btn primary">${esc(note.action)}</button>
       </div>
     </div>`
     $('main').append(dialog)
     dialog.addEventListener('click', event => {
-      if (event.target === dialog || event.target.closest('.noticeClose, .noticeKeep')) dialog.close()
-      else if (event.target.closest('.primary')) dialog.close(offerImage ? 'image2' : '')
+      if (event.target === dialog || event.target.closest('.noticeClose')) dialog.close()
+      else if (event.target.closest('.primary')) dialog.close('explore')
     })
     dialog.addEventListener('close', () => {
       dialog.remove()
       if (!trigger.isConnected) return
-      if (dialog.returnValue === 'image2') {
-        field = '2'
-        spatialBin = 0
-        statistics()
-        $('main').querySelector('[data-change="field"]').focus()
+      if (heat && dialog.returnValue === 'explore') {
+        heat.querySelector('[aria-pressed="true"]').focus({preventScroll:true})
+        const bounds = heat.getBoundingClientRect()
+        if (bounds.top < 0 || bounds.bottom > innerHeight) heat.scrollIntoView({block:'center'})
       } else {
         trigger.focus({preventScroll:true})
       }
